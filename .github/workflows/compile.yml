@@ -233,3 +233,48 @@ jobs:
           name: axe-report-${{ matrix.name }}
           path: ci/axe/report-*.json
           if-no-files-found: ignore
+
+  keyboard:
+    name: Keyboard, reflow, reduced motion, forced colors (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: gallery-default, brand: '#0B6E4F', flags: '', target: gallery }
+          - { name: gallery-touch, brand: '#1A5FB4', flags: '--density touch --radius round', target: gallery }
+          - { name: skill-page, brand: '', flags: '', target: page }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Install Playwright
+        working-directory: ci/axe
+        run: |
+          npm init -y >/dev/null
+          npm pkg set type=module
+          npm install --no-audit --no-fund playwright @axe-core/playwright
+          npx playwright install --with-deps chromium
+      - name: Serve the target
+        run: |
+          if [ "${{ matrix.target }}" = "gallery" ]; then
+            python3 $S/scaffold.py --stack html --brand "${{ matrix.brand }}" --out ci/axe/site ${{ matrix.flags }}
+            nohup python3 -m http.server 8082 --directory ci/axe/site >/dev/null 2>&1 &
+          else
+            nohup python3 -m http.server 8082 --directory docs >/dev/null 2>&1 &
+          fi
+          sleep 2
+      - name: Run the keyboard checks
+        working-directory: ci/axe
+        run: |
+          if [ "${{ matrix.target }}" = "gallery" ]; then P=/components.html; else P=/index.html; fi
+          node keyboard.mjs http://127.0.0.1:8082 "${{ matrix.name }}" "$P"
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: keyboard-report-${{ matrix.name }}
+          path: ci/axe/keyboard-*.json
+          if-no-files-found: ignore
