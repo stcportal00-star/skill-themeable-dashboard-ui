@@ -1,0 +1,19 @@
+{
+  "name": "ci-typecheck",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Type-checks the generated TypeScript, React, MUI, React Native, Vue and Svelte output. Nothing here is published.",
+  "devDependencies": {
+    "@emotion/react": "^11.13.0",
+    "@emotion/styled": "^11.13.0",
+    "@mui/material": "^6.1.0",
+    "@types/react": "^18.3.0",
+    "react": "^18.3.1",
+    "react-native": "^0.76.0",
+    "svelte": "^5.0.0",
+    "svelte-check": "^4.0.0",
+    "typescript": "^5.6.0",
+    "vue": "^3.5.0",
+    "vue-tsc": "^2.1.0"
+  }
+}

@@ -1,0 +1,233 @@
+name: compile-generated-code
+
+# Compiles or type-checks what the skill GENERATES (theme formats and component recipes) on GitHub-hosted runners, in three option sets,
+# and runs axe-core against the HTML gallery. Read-only: no secrets, no deployments, contents: read.
+# Actions are pinned to commit SHAs (version in the comment). A job that passes is the evidence for the word "compiled" in the docs.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'ci/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compile-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  S: skills/themeable-dashboard-ui/scripts
+
+jobs:
+  typescript:
+    name: TypeScript, React, MUI, React Native, Vue, Svelte (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: default, brand: '#0B6E4F', strict: 'false', density: comfortable, radius: soft, font: '' }
+          - { name: sunlight-touch, brand: '#FFD400', strict: 'true', density: touch, radius: sharp, font: '' }
+          - { name: custom-font, brand: '#6A1B9A', strict: 'false', density: compact, radius: round, font: "O'Brien Sans" }
+    env:
+      BRAND: ${{ matrix.brand }}
+      STRICT: ${{ matrix.strict }}
+      DENSITY: ${{ matrix.density }}
+      RADIUS: ${{ matrix.radius }}
+      FONT: ${{ matrix.font }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Install checkers
+        working-directory: ci/ts
+        run: npm install --no-audit --no-fund --legacy-peer-deps
+      - name: Generate
+        run: |
+          args=(--density "$DENSITY" --radius "$RADIUS")
+          [ "$STRICT" = "true" ] && args+=(--strict)
+          [ -n "$FONT" ] && args+=(--font "$FONT")
+          python3 $S/theme.py --brand "$BRAND" --out ci/ts/gen/web --formats ts-tokens,mui "${args[@]}" || test $? -eq 1
+          for st in react react-native vue svelte; do
+            d=$st; [ "$st" = "react-native" ] && d=rn
+            python3 $S/scaffold.py --stack "$st" --brand "$BRAND" --out "ci/ts/gen/$d" "${args[@]}"
+          done
+          cp ci/ts/tsconfig.svelte.json ci/ts/gen/svelte/tsconfig.json
+      - name: tsc (React, MUI, TypeScript tokens, React Native)
+        id: tsc
+        continue-on-error: true
+        working-directory: ci/ts
+        run: npx tsc -p tsconfig.json
+      - name: vue-tsc
+        id: vue
+        continue-on-error: true
+        working-directory: ci/ts
+        run: npx vue-tsc --noEmit -p tsconfig.vue.json
+      - name: svelte-check
+        id: svelte
+        continue-on-error: true
+        working-directory: ci/ts
+        run: npx svelte-check --workspace gen/svelte --tsconfig ./tsconfig.json --threshold error
+      - name: Fail if any checker failed
+        if: always()
+        run: |
+          echo "tsc=${{ steps.tsc.outcome }} vue=${{ steps.vue.outcome }} svelte=${{ steps.svelte.outcome }}"
+          test "${{ steps.tsc.outcome }}" = success && test "${{ steps.vue.outcome }}" = success && test "${{ steps.svelte.outcome }}" = success
+
+  flutter:
+    name: Flutter analyze and widget tests (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: default, brand: '#0B6E4F', strict: 'false', density: comfortable, radius: soft, font: '' }
+          - { name: sunlight-touch, brand: '#FFD400', strict: 'true', density: touch, radius: sharp, font: '' }
+          - { name: custom-font, brand: '#6A1B9A', strict: 'false', density: compact, radius: round, font: "O'Brien Sans" }
+    env:
+      BRAND: ${{ matrix.brand }}
+      STRICT: ${{ matrix.strict }}
+      DENSITY: ${{ matrix.density }}
+      RADIUS: ${{ matrix.radius }}
+      FONT: ${{ matrix.font }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          cache: true
+      - name: Create host app and generate
+        run: |
+          flutter --version
+          flutter create --project-name ui_check --platforms web ci/flutter/app
+          rm -f ci/flutter/app/test/widget_test.dart
+          args=(--density "$DENSITY" --radius "$RADIUS")
+          [ "$STRICT" = "true" ] && args+=(--strict)
+          [ -n "$FONT" ] && args+=(--font "$FONT")
+          python3 $S/scaffold.py --stack flutter --brand "$BRAND" --out ci/flutter/app/lib "${args[@]}"
+          cp ci/flutter/components_test.dart ci/flutter/app/test/components_test.dart
+      - name: flutter analyze
+        id: analyze
+        continue-on-error: true
+        working-directory: ci/flutter/app
+        run: flutter analyze
+      - name: flutter test
+        id: test
+        continue-on-error: true
+        working-directory: ci/flutter/app
+        run: flutter test
+      - name: Fail if any check failed
+        if: always()
+        run: |
+          echo "analyze=${{ steps.analyze.outcome }} test=${{ steps.test.outcome }}"
+          test "${{ steps.analyze.outcome }}" = success && test "${{ steps.test.outcome }}" = success
+
+  android:
+    name: Android Compose and XML themes (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: default, brand: '#0B6E4F', strict: 'false', density: comfortable, radius: soft, font: '' }
+          - { name: sunlight-touch, brand: '#FFD400', strict: 'true', density: touch, radius: sharp, font: '' }
+    env:
+      BRAND: ${{ matrix.brand }}
+      STRICT: ${{ matrix.strict }}
+      DENSITY: ${{ matrix.density }}
+      RADIUS: ${{ matrix.radius }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          gradle-version: '8.10.2'
+      - name: Generate
+        run: |
+          args=(--density "$DENSITY" --radius "$RADIUS")
+          [ "$STRICT" = "true" ] && args+=(--strict)
+          H=ci/android-host/app/src/main
+          mkdir -p $H/java $H/res/values
+          python3 $S/scaffold.py --stack compose --brand "$BRAND" --out $H/java "${args[@]}"
+          python3 $S/theme.py --brand "$BRAND" --out /tmp/res --formats android-xml,android-m3 "${args[@]}" || test $? -eq 1
+          cp /tmp/res/colors.xml $H/res/values/colors.xml
+          python3 ci/split_android_themes.py /tmp/res/themes.xml $H/res
+          ls -R $H | head -40
+      - name: Gradle assembleDebug (compiles Compose Kotlin and processes the XML resources)
+        run: gradle -p ci/android-host :app:assembleDebug --no-daemon --stacktrace
+
+  swiftui:
+    name: SwiftUI type-check (${{ matrix.name }})
+    runs-on: macos-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: default, brand: '#0B6E4F', strict: 'false', density: comfortable, radius: soft }
+          - { name: sunlight-touch, brand: '#FFD400', strict: 'true', density: touch, radius: sharp }
+          - { name: compact-round, brand: '#6A1B9A', strict: 'false', density: compact, radius: round }
+    env:
+      BRAND: ${{ matrix.brand }}
+      STRICT: ${{ matrix.strict }}
+      DENSITY: ${{ matrix.density }}
+      RADIUS: ${{ matrix.radius }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Generate and type-check
+        run: |
+          args=(--density "$DENSITY" --radius "$RADIUS")
+          [ "$STRICT" = "true" ] && args+=(--strict)
+          mkdir -p gen
+          python3 $S/scaffold.py --stack swiftui --brand "$BRAND" --out gen "${args[@]}"
+          python3 $S/theme.py --brand "$BRAND" --out gen --formats swiftui-colors "${args[@]}" || test $? -eq 1
+          ls gen
+          xcrun swiftc --version
+          xcrun swiftc -typecheck -parse-as-library gen/*.swift -sdk "$(xcrun --show-sdk-path)" -target arm64-apple-macos14.0
+
+  axe:
+    name: axe-core on the HTML gallery (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: default, brand: '#0B6E4F', flags: '' }
+          - { name: sunlight, brand: '#C0392B', flags: '--strict' }
+          - { name: touch, brand: '#1A5FB4', flags: '--density touch --radius round' }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+      - name: Install Playwright and axe
+        working-directory: ci/axe
+        run: |
+          npm init -y >/dev/null
+          npm pkg set type=module
+          npm install --no-audit --no-fund playwright @axe-core/playwright
+          npx playwright install --with-deps chromium
+      - name: Generate the gallery and serve it
+        run: |
+          python3 $S/scaffold.py --stack html --brand "${{ matrix.brand }}" --out ci/axe/site ${{ matrix.flags }}
+          nohup python3 -m http.server 8081 --directory ci/axe/site >/dev/null 2>&1 &
+          sleep 2
+      - name: Run axe
+        working-directory: ci/axe
+        run: node axe.mjs http://127.0.0.1:8081 "${{ matrix.name }}"
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: axe-report-${{ matrix.name }}
+          path: ci/axe/report-*.json
+          if-no-files-found: ignore
