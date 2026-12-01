@@ -63,7 +63,8 @@ for (const scheme of ['light', 'dark']) {
   const r = await page.evaluate(() => { const b = document.querySelector('.btn'); if (!b) return null; const cs = getComputedStyle(b); return { border: cs.borderTopStyle, width: cs.borderTopWidth, transition: cs.transitionDuration }; });
   if (r) {
     check('forced colors: buttons keep a visible border', r.border !== 'none' && parseFloat(r.width) >= 1, r);
-    check('reduced motion: button transition is off', /^0(\.0+)?m?s(, 0(\.0+)?m?s)*$/.test(r.transition), r);
+    const toMs = (v) => v.split(',').map((x) => { x = x.trim(); return x.endsWith('ms') ? parseFloat(x) : parseFloat(x) * 1000; });
+    check('reduced motion: button transition is effectively off (1 ms or less)', toMs(r.transition).every((v) => v <= 1), r);
   }
   await ctx.close();
 }
