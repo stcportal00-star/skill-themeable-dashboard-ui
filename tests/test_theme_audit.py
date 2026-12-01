@@ -24,6 +24,18 @@ class T(unittest.TestCase):
         for word in ("msf", "medecins", "médecins", "d7211e"):
             self.assertNotIn(word, src)
 
+    def test_platform_exports(self):
+        modes, _ = theme.build("#0B6E4F")
+        self.assertIn('<color name="brand_fill_light">#', theme.to_android(modes))
+        self.assertIn("val BrandFillDark = Color(0xFF", theme.to_compose(modes))
+        self.assertIn("static let brandFillLight = Color(red:", theme.to_swift(modes))
+
+    def test_audit_kotlin(self):
+        d = tempfile.mkdtemp()
+        open(os.path.join(d, "Screen.kt"), "w").write("val c = Color(0xFF112233)")
+        open(os.path.join(d, "ThemeColors.kt"), "w").write("val c = Color(0xFF445566)")
+        self.assertEqual(audit.scan(d)["hardcoded_colours"], 1)
+
     def test_audit_counts(self):
         d = tempfile.mkdtemp()
         open(os.path.join(d, "a.css"), "w").write("a{color:#fff;outline:none;transition:all 1s}button{height:10px}p{font-size:10px}")

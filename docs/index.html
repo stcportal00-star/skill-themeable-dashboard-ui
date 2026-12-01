@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>themeable-dashboard-ui: accessible dashboards in your own brand</title>
+<title>themeable-dashboard-ui: accessible UX/UI in your own brand, any platform</title>
 <style>
 :root{--base:#fff;--raised:#f4f4f4;--text:#222;--text-muted:#595959;--border-control:#767676;--line:#ddd;--brand-fill:#0b6e4f;--on-brand:#fff;--brand-text:#0b6e4f;--critical-fill:#c9302d;--critical-text:#b02a27;--alert-fill:#b45309;--alert-text:#92400e;--resolved-fill:#2e7d32;--resolved-text:#1b5e20}
 *{box-sizing:border-box}
@@ -35,7 +35,7 @@ table{width:100%;border-collapse:collapse;background:var(--base)}th,td{text-alig
 <body>
 <main>
 <h1>themeable-dashboard-ui</h1>
-<p>A Claude Code skill that builds dashboards <strong>from your outcome and your brand</strong>. No organisation's identity is built in: pick your colours below and everything on this page, and the files you download, follow them.</p>
+<p>A Claude Code skill for the <strong>whole UX/UI experience on any platform</strong> (web, iOS, Android, desktop, tablet, print): screens, charts, maps, diagrams, icons and animation, built for humanitarian and emergency use, <strong>from your outcome and your brand</strong>. No organisation's identity is built in: pick your colours below and everything on this page, and the files you download, follow them.</p>
 <p><a class="btn primary" href="downloads/themeable-dashboard-ui.zip">Download the skill (.zip)</a></p>
 <pre>unzip themeable-dashboard-ui.zip -d ~/.claude/skills/</pre>
 
@@ -69,8 +69,9 @@ table{width:100%;border-collapse:collapse;background:var(--base)}th,td{text-alig
 <h2>2. Check and take it with you</h2>
 <div class="panel">
  <table id="checks"><thead><tr><th>Mode</th><th>Pair</th><th>Ratio</th><th>Need</th><th>Result</th></tr></thead><tbody></tbody></table>
- <p><button class="btn primary" id="dlcss" type="button">Download tokens.css</button> <button class="btn" id="dljson" type="button">Download tokens.json</button></p>
+ <p><button class="btn primary" id="dlcss" type="button">Download tokens.css</button> <button class="btn" id="dljson" type="button">Download tokens.json</button> <button class="btn" id="dland" type="button">Android colors.xml</button> <button class="btn" id="dlkt" type="button">Compose .kt</button> <button class="btn" id="dlsw" type="button">SwiftUI .swift</button></p>
  <p id="note" class="muted" role="status"></p>
+ <p class="muted">Android and iOS files are generated and text-tested, not compiled or run on a device here.</p>
 </div>
 
 <h2>3. Measure your existing front end</h2>
@@ -111,6 +112,7 @@ function dl(name,text,type){var a=document.createElement('a');a.href=URL.createO
 $('mode').addEventListener('click',function(){dark=!dark;render()});
 $('reset').addEventListener('click',function(){$('brand').value=NEUTRAL;$('critOn').checked=false;render()});
 $('dlcss').addEventListener('click',function(){dl('tokens.css',E.toCss(cur.modes),'text/css')});
+$('dland').addEventListener('click',function(){dl('colors.xml',E.toAndroid(cur.modes),'application/xml')});$('dlkt').addEventListener('click',function(){dl('ThemeColors.kt',E.toCompose(cur.modes),'text/plain')});$('dlsw').addEventListener('click',function(){dl('ThemeColors.swift',E.toSwift(cur.modes),'text/plain')});
 $('dljson').addEventListener('click',function(){var o={};['light','dark'].forEach(function(m){o[m]={};Object.keys(cur.modes[m]).forEach(function(k){o[m][k]={$type:'color',$value:cur.modes[m][k]}})});dl('tokens.json',JSON.stringify(o,null,1),'application/json')});
 $('brand').value=NEUTRAL;render();
 })();

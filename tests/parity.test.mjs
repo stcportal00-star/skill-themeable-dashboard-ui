@@ -18,6 +18,11 @@ for (const brand of ['#0B6E4F', '#C0392B', '#FFD400', '#222222', '#6A1B9A']) {
     try { execFileSync('python', [py, '--brand', brand, '--out', out].concat(strict ? ['--strict'] : []), { stdio: 'pipe' }); } catch (e) { /* exit 1 on FAIL is allowed */ }
     const pyTokens = JSON.parse(readFileSync(join(out, 'tokens.tokens.json'), 'utf8'));
     const js = engine.build(brand, { strict }).modes;
+    const norm = (x) => x.split('\r\n').join('\n');
+    assert.equal(norm(readFileSync(join(out, 'colors.xml'), 'utf8')), engine.toAndroid(js), 'android');
+    assert.equal(norm(readFileSync(join(out, 'ThemeColors.kt'), 'utf8')), engine.toCompose(js), 'compose');
+    assert.equal(norm(readFileSync(join(out, 'ThemeColors.swift'), 'utf8')), engine.toSwift(js), 'swift');
+    assert.equal(norm(readFileSync(join(out, 'tokens.css'), 'utf8')), engine.toCss(js), 'css');
     for (const mode of ['light', 'dark']) {
       for (const [k, v] of Object.entries(js[mode])) {
         assert.equal(pyTokens[mode][k].$value.toUpperCase(), v.toUpperCase(), `${mode}.${k}`);

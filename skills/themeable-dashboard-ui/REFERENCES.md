@@ -10,3 +10,5 @@
 - Offline: service worker + IndexedDB queue + retry. Safari/iOS lacks reliable Background Sync (secondary sources agree; C). Offline encryption/device-loss not researched. https://developer.mozilla.org/en-US/docs/Web/Progressive_Web_Apps/Guides/Offline_and_background_operation
 - Media features: prefers-reduced-motion Baseline Widely Available (2022); prefers-contrast Baseline date disputed; forced-colors status NOT VERIFIED. Under forced-colors backgrounds and shadows are removed: keep 1px borders. https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors
 - Not sourced (practice suggestions): ~44 px tablet targets; 5-6 series cap beyond the ONS statement.
+
+- Cross-platform extension (research 2026-11-30): see `reference/*.md` for per-topic sources and evidence tags. Gaps not researched: Microsoft Fluent, official Apple HIG and Material motion pages, chart-type selection and uncertainty guidance, text expansion and locale APIs, crisis/low-stress design. Style Dictionary DTCG 2025.10 support: https://styledictionary.com/info/dtcg/ (A). EN 301 549 v4.1.1 legal status NOT VERIFIED.

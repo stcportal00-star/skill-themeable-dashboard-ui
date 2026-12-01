@@ -5,7 +5,7 @@
   python audit.py src/ --json after.json && python audit.py --compare baseline.json after.json
 
 Counts (measured, by text pattern; a heuristic, not a browser test):
-  hardcoded_colours   hex/rgb()/hsl() values in CSS/HTML/JS outside the tokens file (tokens.css is skipped)
+  hardcoded_colours   hex/rgb()/hsl()/Color(0x..) values outside generated token files (tokens*, ThemeColors.*, colors.xml are skipped)
   no_reduced_motion   1 if animations/transitions exist but no prefers-reduced-motion rule
   no_forced_colors    1 if no forced-colors rule
   outline_removed     'outline: none/0' occurrences (focus indicator risk)
@@ -19,8 +19,8 @@ import os
 import re
 import sys
 
-EXT = (".css", ".html", ".htm", ".js", ".mjs", ".jsx", ".ts", ".tsx", ".vue", ".svelte")
-COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\([^)]*\)|\bhsla?\([^)]*\)")
+EXT = (".css", ".html", ".htm", ".js", ".mjs", ".jsx", ".ts", ".tsx", ".vue", ".svelte", ".xml", ".kt", ".swift")
+COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\([^)]*\)|\bhsla?\([^)]*\)|Color\(0x[0-9A-Fa-f]{6,8}\)")
 SKIP_DIRS = {"node_modules", ".git", "dist", "build", "vendor", "__pycache__"}
 
 
@@ -38,7 +38,7 @@ def scan(root):
             except OSError:
                 continue
             m["files"] += 1
-            if f.startswith("tokens"):
+            if f.startswith(("tokens", "ThemeColors", "colors.xml")):
                 continue
             css_all += s
             m["hardcoded_colours"] += len(COLOUR.findall(s))
