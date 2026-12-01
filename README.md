@@ -23,3 +23,7 @@ node --test tests/parity.test.mjs     # Python and JS theme engines must agree
 python tools/build.py                 # builds the zip; --owner NAME fills links
 ```
 Licence: MIT.
+
+## Benchmarks
+
+See [BENCHMARKS.md](BENCHMARKS.md): the sourced method, what is measured today, and what is still missing.

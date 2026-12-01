@@ -4,95 +4,254 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>themeable-dashboard-ui: accessible UX/UI in your own brand, any platform</title>
+<meta name="description" content="A Claude Code skill for the whole UX/UI experience: your brand colour in, accessible light, dark and sunlight themes out, for web, Android and iOS. Built for humanitarian and emergency use.">
 <style>
-:root{--base:#fff;--raised:#f4f4f4;--text:#222;--text-muted:#595959;--border-control:#767676;--line:#ddd;--brand-fill:#0b6e4f;--on-brand:#fff;--brand-text:#0b6e4f;--critical-fill:#c9302d;--critical-text:#b02a27;--alert-fill:#b45309;--alert-text:#92400e;--resolved-fill:#2e7d32;--resolved-text:#1b5e20}
+:root{--base:#fff;--raised:#f4f4f4;--text:#222;--text-muted:#595959;--border-control:#767676;--line:#ddd;--brand-fill:#0b6e4f;--on-brand:#fff;--brand-text:#0b6e4f;--critical-fill:#c9302d;--critical-text:#b02a27;--alert-fill:#b45309;--alert-text:#92400e;--resolved-fill:#2e7d32;--resolved-text:#1b5e20;--r:12px;--dur:.5s}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--base);color:var(--text)}
-main{max-width:60rem;margin:0 auto;padding:1.25rem}
-h1{font-size:1.6rem;margin:.2rem 0}h2{font-size:1.15rem;margin-top:2rem}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--base);color:var(--text)}
+main{max-width:64rem;margin:0 auto;padding:0 1.25rem 3rem}
+h1{font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.1;margin:.4rem 0 .8rem;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:0 0 .4rem;letter-spacing:-.01em}
+h3{font-size:1.05rem;margin:.6rem 0 .2rem}
 a{color:var(--brand-text)}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border:2px solid var(--border-control);border-radius:6px;background:var(--raised);color:var(--text);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
-.btn.primary{background:var(--brand-fill);color:var(--on-brand);border-color:var(--brand-fill)}
-.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--brand-text);outline-offset:2px}
-.panel{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:1rem;margin:1rem 0}
-.row{display:flex;flex-wrap:wrap;gap:1rem;align-items:end}
-label{display:block;font-weight:600;font-size:.9rem}
-input[type=color]{width:56px;height:44px;padding:2px;border:2px solid var(--border-control);border-radius:6px;background:var(--base)}
-input[type=text]{min-height:44px;width:8rem;padding:.3rem .5rem;border:2px solid var(--border-control);border-radius:6px;background:var(--base);color:var(--text);font:inherit}
+section{margin-top:3.5rem}
+.lead{font-size:1.15rem;max-width:42rem}
 .muted{color:var(--text-muted)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.75rem}
-.kpi{background:var(--base);border:1px solid var(--line);border-left:6px solid var(--brand-fill);border-radius:6px;padding:.7rem}
-.kpi b{font-size:1.6rem;display:block;font-variant-numeric:tabular-nums}
-.chip{display:inline-flex;gap:.35rem;align-items:center;padding:.1rem .6rem;border-radius:99px;border:2px solid;font-weight:600;font-size:.9rem;background:var(--base)}
-.chip.critical{color:var(--critical-text);border-color:var(--critical-fill)}.chip.alert{color:var(--alert-text);border-color:var(--alert-fill)}.chip.resolved{color:var(--resolved-text);border-color:var(--resolved-fill)}
-table{width:100%;border-collapse:collapse;background:var(--base)}th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--line)}
-#checks td.f{color:var(--critical-text);font-weight:700}
-.cat{display:flex;gap:.4rem;flex-wrap:wrap}.cat span{padding:.25rem .6rem;border:2px solid var(--text);border-radius:4px;font-weight:600;font-size:.85rem}
-.beacon{animation:pulse 1s ease-in-out 3}@keyframes pulse{50%{box-shadow:0 0 0 6px var(--critical-fill)}}
+.eyebrow{display:inline-block;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-text)}
 .sr{position:absolute;left:-9999px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:0 0 28px 28px;margin:0 -1.25rem;padding:3rem 1.25rem 2.5rem;background:color-mix(in srgb,var(--brand-fill) 6%,var(--base))}
+.hero>*{position:relative}
+.blob{position:absolute!important;inset:auto -6rem -9rem auto;width:30rem;height:30rem;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--brand-fill),transparent 70%);opacity:.18;animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+.blob.b2{inset:-10rem auto auto -8rem;width:22rem;height:22rem;background:radial-gradient(circle at 60% 60%,var(--critical-fill),transparent 70%);opacity:.1;animation-duration:18s}
+@keyframes drift{to{transform:translate(-2rem,-1.5rem) scale(1.08)}}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0 1rem}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:1rem 0 0;list-style:none}
+.pills li{padding:.25rem .75rem;border:1.5px solid var(--border-control);border-radius:99px;font-size:.88rem;font-weight:600;background:var(--base)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.5rem 1.1rem;border:2px solid var(--border-control);border-radius:10px;background:var(--raised);color:var(--text);font:inherit;font-weight:650;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.btn.primary{background:var(--brand-fill);color:var(--on-brand);border-color:var(--brand-fill)}
+.btn[aria-pressed=true]{border-color:var(--brand-fill);box-shadow:inset 0 -3px 0 var(--brand-fill)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brand-text);outline-offset:2px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1.2rem}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.ico{width:2.4rem;height:2.4rem;border-radius:10px;display:grid;place-items:center;background:var(--brand-fill);color:var(--on-brand)}
+.ico svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card p{margin:.2rem 0 0;font-size:.95rem}
+
+/* studio */
+.panel{background:var(--raised);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin:1rem 0}
+.row{display:flex;flex-wrap:wrap;gap:1rem;align-items:end}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.2rem}
+input[type=color]{width:56px;height:44px;padding:2px;border:2px solid var(--border-control);border-radius:8px;background:var(--base);cursor:pointer}
+input[type=checkbox]{width:28px;height:28px;accent-color:var(--brand-fill);vertical-align:middle}
+.sw{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid var(--base);box-shadow:0 0 0 2px var(--border-control);cursor:pointer;transition:transform .15s}
+.sw button:hover{transform:scale(1.12)}
+.frame{margin:1rem auto;border:1px solid var(--line);border-radius:18px;background:var(--base);box-shadow:0 12px 36px rgba(0,0,0,.14);overflow:hidden;transition:max-width .4s;max-width:100%}
+.frame.phone{max-width:23rem}
+.bar{display:flex;align-items:center;gap:.6rem;padding:.65rem 1rem;background:var(--brand-fill);color:var(--on-brand);font-weight:700}
+.bar i{width:.7rem;height:.7rem;border-radius:50%;background:currentColor;opacity:.55}
+.body{padding:1rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.75rem}
+.kpi{background:var(--raised);border:1px solid var(--line);border-left:6px solid var(--brand-fill);border-radius:8px;padding:.6rem .8rem}
+.kpi b{font-size:1.7rem;display:block;font-variant-numeric:tabular-nums;line-height:1.2}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin-top:1rem}
+.chart{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--text);font:600 12px system-ui,sans-serif}
+.chart .mu{fill:var(--text-muted);font-weight:500}
+.chart .b{fill:var(--brand-fill);transform-origin:0 50%;transform-box:fill-box;animation:grow .9s cubic-bezier(.2,0,0,1) both}
+.chart .b:nth-of-type(2){animation-delay:.08s}.chart .b:nth-of-type(3){animation-delay:.16s}.chart .b:nth-of-type(4){animation-delay:.24s}.chart .b:nth-of-type(5){animation-delay:.32s}
+@keyframes grow{from{transform:scaleX(0)}}
+.chart .ln{fill:none;stroke:var(--brand-fill);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;animation:draw 1.2s ease-out both}
+@keyframes draw{from{stroke-dashoffset:400}}
+.chip{display:inline-flex;gap:.35rem;align-items:center;padding:.1rem .65rem;border-radius:99px;border:2px solid;font-weight:650;font-size:.88rem;background:var(--base)}
+.chip.critical{color:var(--critical-text);border-color:var(--critical-fill)}.chip.alert{color:var(--alert-text);border-color:var(--alert-fill)}.chip.resolved{color:var(--resolved-text);border-color:var(--resolved-fill)}
+.beacon{animation:pulse 1s ease-in-out 3}@keyframes pulse{50%{box-shadow:0 0 0 6px var(--critical-fill)}}
+.cat{display:flex;gap:.4rem;flex-wrap:wrap}.cat span{padding:.25rem .6rem;border:2px solid var(--text);border-radius:6px;font-weight:650;font-size:.85rem;color:#000}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line)}
+#checks td.f{color:var(--critical-text);font-weight:700}
+details{margin-top:.8rem}summary{cursor:pointer;font-weight:650;padding:.3rem 0}
+
+/* export */
+pre{margin:.8rem 0;padding:1rem;border-radius:10px;overflow:auto;background:#161b22;color:#e6edf3;font:13px/1.5 ui-monospace,Consolas,monospace}
+pre.code{max-height:16rem}
+.term{position:relative}
+.term .btn{position:absolute;top:.5rem;right:.5rem;min-height:36px;padding:.2rem .7rem;font-size:.85rem}
+.term pre{padding-right:6rem}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:1rem;margin-top:1.2rem;padding:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;gap:.8rem;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--brand-fill);color:var(--on-brand);font-weight:800}
+.steps h3{margin-top:.1rem}
+
+/* feedback band */
+.band{margin-top:3.5rem;border-radius:20px;padding:2rem 1.5rem;text-align:center;background:var(--brand-fill);color:var(--on-brand)}
+.band h2{margin-bottom:.5rem}
+.band .btn{background:var(--base);color:var(--text);border-color:var(--base)}
+footer{margin-top:2rem;font-size:.9rem}
+
+/* scroll reveal (content stays visible without JS) */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity var(--dur),transform var(--dur)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+@media (forced-colors:active){.btn,.chip,.card,.panel,.kpi,.frame{border:2px solid CanvasText}.blob{display:none}}
+@media (max-width:30rem){.steps li{grid-template-columns:2.4rem 1fr}}
 </style>
 </head>
 <body>
 <main>
-<h1>themeable-dashboard-ui</h1>
-<p>A Claude Code skill for the <strong>whole UX/UI experience on any platform</strong> (web, iOS, Android, desktop, tablet, print): screens, charts, maps, diagrams, icons and animation, built for humanitarian and emergency use, <strong>from your outcome and your brand</strong>. No organisation's identity is built in: pick your colours below and everything on this page, and the files you download, follow them.</p>
-<p><a class="btn primary" href="downloads/themeable-dashboard-ui.zip">Download the skill (.zip)</a></p>
-<pre>unzip themeable-dashboard-ui.zip -d ~/.claude/skills/</pre>
-
-<h2>1. Try your theme</h2>
-<div class="panel">
- <div class="row">
-  <div><label for="brand">Brand colour</label><input id="brand" type="color" value="#0b6e4f"></div>
-  <div><label for="crit">Critical (optional)</label><input id="crit" type="color" value="#c1121f"><input id="critOn" type="checkbox" aria-label="use my critical colour"></div>
-  <div><label for="mode">Mode</label><button class="btn" id="mode" type="button" aria-pressed="false">Light</button></div>
-  <div><label for="strict">Sunlight / high contrast</label><input id="strict" type="checkbox" style="width:44px;height:44px"></div>
-  <div><button class="btn" id="reset" type="button">Neutral default</button></div>
+<header class="hero">
+ <div class="blob" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
+ <span class="eyebrow">Claude Code skill &middot; open source &middot; MIT</span>
+ <h1>Your brand. Any screen.<br>Readable in the worst conditions.</h1>
+ <p class="lead">A skill for the <strong>whole UX/UI experience</strong>: screens, charts, maps, icons and motion on web, Android, iOS, desktop and print. Give it one brand colour and an outcome; get accessible light, dark and sunlight themes, ready-to-use tokens, and a measured result. Built for humanitarian, crisis and emergency work. No organisation's identity is built in.</p>
+ <div class="cta">
+  <a class="btn primary" href="downloads/themeable-dashboard-ui.zip">&#11015; Download the skill (.zip)</a>
+  <a class="btn" href="#studio">Try your colours</a>
+  <a class="btn" href="https://github.com/stcportal00-star/skill-themeable-dashboard-ui">View on GitHub</a>
  </div>
- <p class="muted">Colours are adjusted automatically until text reaches 4.5:1 and UI parts 3:1 (WCAG 2.2); the sunlight profile raises these to 7:1 and 4.5:1, for tablets used outdoors. The table says what changed and what could not be met.</p>
-</div>
+ <ul class="pills" aria-label="Highlights">
+  <li>Contrast gated on WCAG 2.2</li><li>Light &middot; Dark &middot; Sunlight</li><li>CSS &middot; Android &middot; Compose &middot; SwiftUI</li><li>Synthetic data only</li>
+ </ul>
+</header>
 
-<div class="panel" aria-label="Preview">
- <div class="kpis">
-  <div class="kpi"><span class="muted">Open cases</span><b>128</b></div>
-  <div class="kpi"><span class="muted">Overdue</span><b>9</b></div>
-  <div class="kpi"><span class="muted">Closed this week</span><b>41</b></div>
+<section aria-labelledby="h-what" class="rv">
+ <h2 id="h-what">What it does for you</h2>
+ <p class="muted">You state who uses it, on what device, in what conditions and how sensitive the data is. The skill does the rest and shows its evidence.</p>
+ <div class="grid">
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div><h3>Theme from one colour</h3><p>Colours are fitted until text reaches 4.5:1 and UI parts 3:1. Anything that cannot be met is reported, not hidden.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="12" height="9" rx="1"/><rect x="15" y="9" width="6" height="11" rx="1"/><path d="M7 18h4"/></svg></div><h3>Any platform</h3><p>Share intent, not pixels: one set of tokens, adapted to web, iOS, Android, tablet, kiosk and print.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Visuals chosen by task</h3><p>Table, bars, line, map or diagram, picked from what the reader must decide. Honest axes, MISSING shown as missing.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h4l3-8 3 16 3-8h2"/></svg></div><h3>Motion that serves</h3><p>Explains change, never blocks work. Reduced-motion and the three-flashes limit are built in.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 17H3z"/><path d="M12 10v4M12 17v.5"/></svg></div><h3>Crisis profile</h3><p>Glanceable status, data age and source, alert discipline, offline use, stress-proof input, privacy of people at risk.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l5 5L21 6"/></svg></div><h3>Measured, not claimed</h3><p>An audit script counts problems before and after, so you can see whether it worked.</p></div>
  </div>
- <p><span class="chip critical beacon">&#9650; Critical: overdue</span> <span class="chip alert">&#9679; Open</span> <span class="chip resolved">&#10003; Resolved</span></p>
- <table><caption class="sr">Sample (synthetic) cases</caption><thead><tr><th>Case</th><th>Status</th><th>Area</th></tr></thead>
- <tbody><tr><td>C-0001</td><td><span class="chip critical">&#9650; Critical</span></td><td>Area A</td></tr>
- <tr><td>C-0002</td><td><span class="chip alert">&#9679; Open</span></td><td>Area B</td></tr>
- <tr><td>C-0003</td><td><span class="chip resolved">&#10003; Resolved</span></td><td>Area A</td></tr></tbody></table>
- <p class="muted">Data as of <time datetime="2026-01-01T08:00">01 Jan 08:00</time> (synthetic) &middot; Source: field report &middot; Offline copy: synced 2 min ago</p>
- <p class="muted">Categories (colour-blind-safe set, with labels):</p><div class="cat" id="cat"></div>
+</section>
+
+<section id="studio" aria-labelledby="h-studio" class="rv">
+ <h2 id="h-studio">Try your theme</h2>
+ <p class="muted">Everything on this page, and the files you download, follow the colour you pick. Nothing is sent anywhere.</p>
+ <div class="panel">
+  <div class="row">
+   <div><label for="brand">Brand colour</label><input id="brand" type="color" value="#0b6e4f"></div>
+   <div><label for="crit">Critical (optional)</label><input id="crit" type="color" value="#c1121f"> <input id="critOn" type="checkbox" aria-label="use my critical colour"></div>
+   <div><label for="strict">Sunlight / high contrast</label><input id="strict" type="checkbox"></div>
+   <div><span class="sr" id="lm">Mode</span><button class="btn" id="mode" type="button" aria-pressed="false" aria-describedby="lm">Light</button></div>
+   <div><button class="btn" id="dev" type="button" aria-pressed="false">Desktop</button></div>
+   <div><button class="btn" id="reset" type="button">Neutral default</button></div>
+  </div>
+  <div class="sw" id="sw" role="group" aria-label="Example brand colours"></div>
+  <p class="muted">The sunlight profile raises the targets to 7:1 and 4.5:1, for tablets used outdoors. If your colour had to be adjusted, the note below says what changed.</p>
+ </div>
+
+ <div class="frame" id="frame" role="group" aria-label="Preview with synthetic data">
+  <div class="bar"><i></i><i></i><i></i><span>Case overview</span></div>
+  <div class="body">
+   <div class="kpis">
+    <div class="kpi"><span class="muted">Open cases</span><b>128</b></div>
+    <div class="kpi"><span class="muted">Overdue</span><b>9</b></div>
+    <div class="kpi"><span class="muted">Closed this week</span><b>41</b></div>
+   </div>
+   <p><span class="chip critical beacon">&#9650; Critical: overdue</span> <span class="chip alert">&#9679; Open</span> <span class="chip resolved">&#10003; Resolved</span></p>
+   <div class="two">
+    <figure class="chart" style="margin:0">
+     <figcaption><b>Open cases by area</b> <span class="muted">(synthetic)</span></figcaption>
+     <svg viewBox="0 0 280 150" role="img" aria-label="Bar chart: Area A 42, Area B 31, Area C 24, Area D 18, Area E 13 open cases, total 128.">
+      <rect class="b" x="60" y="6" width="180" height="22" rx="3"/><text x="0" y="22">Area A</text><text x="246" y="22">42</text>
+      <rect class="b" x="60" y="36" width="133" height="22" rx="3"/><text x="0" y="52">Area B</text><text x="199" y="52">31</text>
+      <rect class="b" x="60" y="66" width="103" height="22" rx="3"/><text x="0" y="82">Area C</text><text x="169" y="82">24</text>
+      <rect class="b" x="60" y="96" width="77" height="22" rx="3"/><text x="0" y="112">Area D</text><text x="143" y="112">18</text>
+      <rect class="b" x="60" y="126" width="56" height="22" rx="3"/><text x="0" y="142">Area E</text><text x="122" y="142">13</text>
+     </svg>
+    </figure>
+    <figure class="chart" style="margin:0">
+     <figcaption><b>Open cases, last 12 weeks</b> <span class="muted">(synthetic)</span></figcaption>
+     <svg viewBox="0 0 280 150" role="img" aria-label="Line chart: open cases rose from 96 to 128 over 12 weeks.">
+      <polyline class="ln" points="10,128 35,118 60,122 85,98 110,88 135,70 160,60 185,64 210,48 235,42 255,38 270,34"/>
+      <circle cx="270" cy="34" r="5" style="fill:var(--brand-fill)"/>
+      <text x="196" y="22">128 now</text><text class="mu" x="10" y="146">96 (12 weeks ago)</text>
+     </svg>
+    </figure>
+   </div>
+   <details><summary>Data table for the bar chart</summary>
+    <table><caption class="sr">Open cases by area (synthetic)</caption><thead><tr><th>Area</th><th>Open cases</th></tr></thead><tbody><tr><td>Area A</td><td>42</td></tr><tr><td>Area B</td><td>31</td></tr><tr><td>Area C</td><td>24</td></tr><tr><td>Area D</td><td>18</td></tr><tr><td>Area E</td><td>13</td></tr></tbody></table>
+   </details>
+   <p class="muted">Data as of <time datetime="2026-01-01T08:00">01 Jan 08:00</time> (synthetic) &middot; Source: field report &middot; Offline copy: synced 2 min ago</p>
+   <p class="muted" style="margin-bottom:.3rem">Categories (colour-blind-safe set, with labels):</p><div class="cat" id="cat"></div>
+  </div>
+ </div>
+</section>
+
+<section aria-labelledby="h-take" class="rv">
+ <h2 id="h-take">Check it and take it with you</h2>
+ <div class="panel">
+  <div class="row" id="fmt" role="group" aria-label="Export format">
+   <button class="btn" type="button" data-f="css" aria-pressed="true">CSS</button>
+   <button class="btn" type="button" data-f="json" aria-pressed="false">Design tokens JSON</button>
+   <button class="btn" type="button" data-f="android" aria-pressed="false">Android XML</button>
+   <button class="btn" type="button" data-f="compose" aria-pressed="false">Compose</button>
+   <button class="btn" type="button" data-f="swift" aria-pressed="false">SwiftUI</button>
+  </div>
+  <pre class="code" id="code" tabindex="0" aria-label="Generated file preview"></pre>
+  <p><button class="btn primary" id="dl" type="button">&#11015; Download file</button> <button class="btn" id="cp" type="button">Copy</button> <span id="cpmsg" class="muted" role="status"></span></p>
+  <p id="note" role="status"></p>
+  <details><summary id="sum">Contrast checks</summary>
+   <table id="checks"><thead><tr><th>Mode</th><th>Pair</th><th>Ratio</th><th>Need</th><th>Result</th></tr></thead><tbody></tbody></table>
+  </details>
+  <p class="muted">Android and iOS files are generated and text-tested, not compiled or run on a device here.</p>
+ </div>
+</section>
+
+<section aria-labelledby="h-how" class="rv">
+ <h2 id="h-how">Get started in three steps</h2>
+ <ol class="steps">
+  <li><div><h3>Install</h3><div class="term"><pre id="i1">unzip themeable-dashboard-ui.zip -d ~/.claude/skills/</pre><button class="btn" type="button" data-copy="i1">Copy</button></div></div></li>
+  <li><div><h3>Measure what you have</h3><div class="term"><pre id="i2">python ~/.claude/skills/themeable-dashboard-ui/scripts/audit.py src/ --json baseline.json</pre><button class="btn" type="button" data-copy="i2">Copy</button></div><p class="muted">Counts hard-coded colours, missing reduced-motion and forced-colors rules, removed focus outlines, tiny targets. A text-pattern heuristic: also run axe or Lighthouse and a keyboard-only pass.</p></div></li>
+  <li><div><h3>Apply, then compare</h3><div class="term"><pre id="i3">python ~/.claude/skills/themeable-dashboard-ui/scripts/audit.py src/ --json after.json
+python ~/.claude/skills/themeable-dashboard-ui/scripts/audit.py --compare baseline.json after.json</pre><button class="btn" type="button" data-copy="i3">Copy</button></div></div></li>
+ </ol>
+</section>
+
+<div class="band rv">
+ <h2>Did it work for you?</h2>
+ <p>Open a short GitHub issue: your outcome, the before/after audit numbers, and what was missing. Synthetic data only, never real people's information.</p>
+ <a class="btn" href="https://github.com/stcportal00-star/skill-themeable-dashboard-ui/issues/new?template=feedback.yml">Give feedback on GitHub</a>
 </div>
-
-<h2>2. Check and take it with you</h2>
-<div class="panel">
- <table id="checks"><thead><tr><th>Mode</th><th>Pair</th><th>Ratio</th><th>Need</th><th>Result</th></tr></thead><tbody></tbody></table>
- <p><button class="btn primary" id="dlcss" type="button">Download tokens.css</button> <button class="btn" id="dljson" type="button">Download tokens.json</button> <button class="btn" id="dland" type="button">Android colors.xml</button> <button class="btn" id="dlkt" type="button">Compose .kt</button> <button class="btn" id="dlsw" type="button">SwiftUI .swift</button></p>
- <p id="note" class="muted" role="status"></p>
- <p class="muted">Android and iOS files are generated and text-tested, not compiled or run on a device here.</p>
-</div>
-
-<h2>3. Measure your existing front end</h2>
-<pre>python ~/.claude/skills/themeable-dashboard-ui/scripts/audit.py src/ --json baseline.json
-# ...apply the skill...
-python ~/.claude/skills/themeable-dashboard-ui/scripts/audit.py src/ --json after.json
-python ~/.claude/skills/themeable-dashboard-ui/scripts/audit.py --compare baseline.json after.json</pre>
-<p class="muted">Counts hard-coded colours, missing reduced-motion and forced-colors rules, removed focus outlines, tiny targets. A text-pattern heuristic: also run axe or Lighthouse and a keyboard-only pass.</p>
-
-<h2>4. Tell us if it worked</h2>
-<p>Open a short GitHub issue: your outcome, the before/after audit numbers, and what was missing. Use synthetic data only, never real people's information.</p>
-<p><a class="btn" href="https://github.com/stcportal00-star/skill-themeable-dashboard-ui/issues/new?template=feedback.yml">Give feedback on GitHub</a></p>
-<p class="muted">Sources and unverified items: <a href="https://github.com/stcportal00-star/skill-themeable-dashboard-ui/blob/main/skills/themeable-dashboard-ui/REFERENCES.md">REFERENCES.md</a>. Nothing on this page sends your colours anywhere.</p>
+<footer class="muted">Sources and unverified items: <a href="https://github.com/stcportal00-star/skill-themeable-dashboard-ui/blob/main/skills/themeable-dashboard-ui/REFERENCES.md">REFERENCES.md</a>. Nothing on this page sends your colours anywhere.</footer>
 </main>
 <script src="engine.js"></script>
 <script>
 (function(){
-var E=window.ThemeEngine,root=document.documentElement,cur=null,dark=false;
+document.documentElement.classList.add('js');
+var E=window.ThemeEngine,root=document.documentElement,cur=null,fmt='css';
+var dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
 var $=function(i){return document.getElementById(i)};
 var NEUTRAL='#3d4f5c';
+var EXAMPLES=[['#0b6e4f','Green'],['#1a5fb4','Blue'],['#7b2d8e','Purple'],['#c2410c','Orange'],['#0e7490','Teal'],['#be185d','Magenta']];
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+var NAMES={css:'tokens.css',json:'tokens.json',android:'colors.xml',compose:'ThemeColors.kt',swift:'ThemeColors.swift'};
+function gen(){
+  if(fmt==='css')return E.toCss(cur.modes);
+  if(fmt==='android')return E.toAndroid(cur.modes);
+  if(fmt==='compose')return E.toCompose(cur.modes);
+  if(fmt==='swift')return E.toSwift(cur.modes);
+  var o={};['light','dark'].forEach(function(m){o[m]={};Object.keys(cur.modes[m]).forEach(function(k){o[m][k]={$type:'color',$value:cur.modes[m][k]}})});
+  return JSON.stringify(o,null,1);
+}
 function render(){
   var opt=$('critOn').checked?{critical:$('crit').value}:{};
   opt.strict=$('strict').checked;cur=E.build($('brand').value,opt);
@@ -103,18 +262,37 @@ function render(){
   var bad=cur.checks.filter(function(c){return!c.pass}).length;
   var adj=t['brand-fill'].toLowerCase()!==$('brand').value.toLowerCase();
   $('note').textContent=(bad?bad+' pair(s) cannot be met: choose another colour. ':'All '+cur.checks.length+' pairs pass. ')+(adj?'Your brand colour was adjusted to '+t['brand-fill']+' for this mode (hue kept); use the exact colour for logos only.':'');
-  $('cat').innerHTML=E.CATEGORICAL.slice(0,5).map(function(c,i){return'<span style="background:'+c+';color:#000">&#9632; Series '+(i+1)+'</span>'}).join('');
+  $('sum').textContent='Contrast checks: '+(cur.checks.length-bad)+' of '+cur.checks.length+' pass';
+  $('cat').innerHTML=E.CATEGORICAL.slice(0,5).map(function(c,i){return'<span style="background:'+c+'">&#9632; Series '+(i+1)+'</span>'}).join('');
   $('mode').textContent=dark?'Dark':'Light';$('mode').setAttribute('aria-pressed',dark);
   root.style.colorScheme=dark?'dark':'light';
+  $('code').textContent=gen();
 }
 function dl(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
+function copy(text,msgEl,ok){
+  var done=function(){msgEl.textContent=ok;setTimeout(function(){msgEl.textContent=''},2000)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){msgEl.textContent='Copy blocked: select the text instead.'})}
+  else{msgEl.textContent='Copy not available: select the text instead.'}
+}
+$('sw').innerHTML=EXAMPLES.map(function(e){return'<button type="button" data-c="'+e[0]+'" style="background:'+e[0]+'" aria-label="Try '+e[1]+' '+e[0]+'"></button>'}).join('');
+$('sw').addEventListener('click',function(ev){var b=ev.target.closest('button');if(b){$('brand').value=b.getAttribute('data-c');render()}});
 ['brand','crit','critOn','strict'].forEach(function(i){$(i).addEventListener('input',render)});
 $('mode').addEventListener('click',function(){dark=!dark;render()});
-$('reset').addEventListener('click',function(){$('brand').value=NEUTRAL;$('critOn').checked=false;render()});
-$('dlcss').addEventListener('click',function(){dl('tokens.css',E.toCss(cur.modes),'text/css')});
-$('dland').addEventListener('click',function(){dl('colors.xml',E.toAndroid(cur.modes),'application/xml')});$('dlkt').addEventListener('click',function(){dl('ThemeColors.kt',E.toCompose(cur.modes),'text/plain')});$('dlsw').addEventListener('click',function(){dl('ThemeColors.swift',E.toSwift(cur.modes),'text/plain')});
-$('dljson').addEventListener('click',function(){var o={};['light','dark'].forEach(function(m){o[m]={};Object.keys(cur.modes[m]).forEach(function(k){o[m][k]={$type:'color',$value:cur.modes[m][k]}})});dl('tokens.json',JSON.stringify(o,null,1),'application/json')});
+$('dev').addEventListener('click',function(){var p=$('frame').classList.toggle('phone');$('dev').textContent=p?'Phone':'Desktop';$('dev').setAttribute('aria-pressed',p)});
+$('reset').addEventListener('click',function(){$('brand').value=NEUTRAL;$('critOn').checked=false;$('strict').checked=false;render()});
+$('fmt').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;fmt=b.getAttribute('data-f');
+  Array.prototype.forEach.call($('fmt').children,function(x){x.setAttribute('aria-pressed',x===b)});render()});
+$('dl').addEventListener('click',function(){dl(NAMES[fmt],gen(),'text/plain')});
+$('cp').addEventListener('click',function(){copy(gen(),$('cpmsg'),'Copied')});
+Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){
+  var txt=$(b.getAttribute('data-copy')).textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},2000)},function(){b.textContent='Select text'})}
+  else{b.textContent='Select text'}})});
 $('brand').value=NEUTRAL;render();
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+  Array.prototype.forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
+}else{Array.prototype.forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in')})}
 })();
 </script>
 </body>
