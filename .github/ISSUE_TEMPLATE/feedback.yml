@@ -1,0 +1,36 @@
+name: Feedback
+description: Did themeable-dashboard-ui meet your outcome? Tell us what worked and what did not.
+title: "[feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: "Use synthetic data only. Do not paste real people's information, keys, or screenshots of real cases."
+  - type: input
+    id: outcome
+    attributes:
+      label: Your outcome (the brief)
+      placeholder: "field officer finds an overdue case in under 10 s on a tablet in sunlight"
+    validations:
+      required: true
+  - type: dropdown
+    id: met
+    attributes:
+      label: Outcome met?
+      options: ["Met", "Partly", "Not met", "Could not measure"]
+    validations:
+      required: true
+  - type: textarea
+    id: audit
+    attributes:
+      label: Audit before / after
+      description: Output of `audit.py --compare` and any axe/Lighthouse result.
+  - type: textarea
+    id: theme
+    attributes:
+      label: Theme result
+      description: Did your brand colour have to be adjusted? Any pair that could not pass?
+  - type: textarea
+    id: missing
+    attributes:
+      label: What was missing, wrong or confusing?

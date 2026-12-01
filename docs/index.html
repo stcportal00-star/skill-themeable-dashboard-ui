@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>themeable-dashboard-ui: accessible dashboards in your own brand</title>
+<style>
+:root{--base:#fff;--raised:#f4f4f4;--text:#222;--text-muted:#595959;--border-control:#767676;--line:#ddd;--brand-fill:#0b6e4f;--on-brand:#fff;--brand-text:#0b6e4f;--critical-fill:#c9302d;--critical-text:#b02a27;--alert-fill:#b45309;--alert-text:#92400e;--resolved-fill:#2e7d32;--resolved-text:#1b5e20}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--base);color:var(--text)}
+main{max-width:60rem;margin:0 auto;padding:1.25rem}
+h1{font-size:1.6rem;margin:.2rem 0}h2{font-size:1.15rem;margin-top:2rem}
+a{color:var(--brand-text)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border:2px solid var(--border-control);border-radius:6px;background:var(--raised);color:var(--text);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--brand-fill);color:var(--on-brand);border-color:var(--brand-fill)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--brand-text);outline-offset:2px}
+.panel{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:1rem;margin:1rem 0}
+.row{display:flex;flex-wrap:wrap;gap:1rem;align-items:end}
+label{display:block;font-weight:600;font-size:.9rem}
+input[type=color]{width:56px;height:44px;padding:2px;border:2px solid var(--border-control);border-radius:6px;background:var(--base)}
+input[type=text]{min-height:44px;width:8rem;padding:.3rem .5rem;border:2px solid var(--border-control);border-radius:6px;background:var(--base);color:var(--text);font:inherit}
+.muted{color:var(--text-muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.75rem}
+.kpi{background:var(--base);border:1px solid var(--line);border-left:6px solid var(--brand-fill);border-radius:6px;padding:.7rem}
+.kpi b{font-size:1.6rem;display:block;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;gap:.35rem;align-items:center;padding:.1rem .6rem;border-radius:99px;border:2px solid;font-weight:600;font-size:.9rem;background:var(--base)}
+.chip.critical{color:var(--critical-text);border-color:var(--critical-fill)}.chip.alert{color:var(--alert-text);border-color:var(--alert-fill)}.chip.resolved{color:var(--resolved-text);border-color:var(--resolved-fill)}
+table{width:100%;border-collapse:collapse;background:var(--base)}th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--line)}
+#checks td.f{color:var(--critical-text);font-weight:700}
+.cat{display:flex;gap:.4rem;flex-wrap:wrap}.cat span{padding:.25rem .6rem;border:2px solid var(--text);border-radius:4px;font-weight:600;font-size:.85rem}
+.beacon{animation:pulse 1s ease-in-out 3}@keyframes pulse{50%{box-shadow:0 0 0 6px var(--critical-fill)}}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<main>
+<h1>themeable-dashboard-ui</h1>
+<p>A Claude Code skill that builds dashboards <strong>from your outcome and your brand</strong>. No organisation's identity is built in: pick your colours below and everything on this page, and the files you download, follow them.</p>
+<p><a class="btn primary" href="downloads/themeable-dashboard-ui.zip">Download the skill (.zip)</a></p>
+<pre>unzip themeable-dashboard-ui.zip -d ~/.claude/skills/</pre>
+
+<h2>1. Try your theme</h2>
+<div class="panel">
+ <div class="row">
+  <div><label for="brand">Brand colour</label><input id="brand" type="color" value="#0b6e4f"></div>
+  <div><label for="crit">Critical (optional)</label><input id="crit" type="color" value="#c1121f"><input id="critOn" type="checkbox" aria-label="use my critical colour"></div>
+  <div><label for="mode">Mode</label><button class="btn" id="mode" type="button" aria-pressed="false">Light</button></div>
+  <div><label for="strict">Sunlight / high contrast</label><input id="strict" type="checkbox" style="width:44px;height:44px"></div>
+  <div><button class="btn" id="reset" type="button">Neutral default</button></div>
+ </div>
+ <p class="muted">Colours are adjusted automatically until text reaches 4.5:1 and UI parts 3:1 (WCAG 2.2); the sunlight profile raises these to 7:1 and 4.5:1, for tablets used outdoors. The table says what changed and what could not be met.</p>
+</div>
+
+<div class="panel" aria-label="Preview">
+ <div class="kpis">
+  <div class="kpi"><span class="muted">Open cases</span><b>128</b></div>
+  <div class="kpi"><span class="muted">Overdue</span><b>9</b></div>
+  <div class="kpi"><span class="muted">Closed this week</span><b>41</b></div>
+ </div>
+ <p><span class="chip critical beacon">&#9650; Critical: overdue</span> <span class="chip alert">&#9679; Open</span> <span class="chip resolved">&#10003; Resolved</span></p>
+ <table><caption class="sr">Sample (synthetic) cases</caption><thead><tr><th>Case</th><th>Status</th><th>Area</th></tr></thead>
+ <tbody><tr><td>C-0001</td><td><span class="chip critical">&#9650; Critical</span></td><td>Area A</td></tr>
+ <tr><td>C-0002</td><td><span class="chip alert">&#9679; Open</span></td><td>Area B</td></tr>
+ <tr><td>C-0003</td><td><span class="chip resolved">&#10003; Resolved</span></td><td>Area A</td></tr></tbody></table>
+ <p class="muted">Data as of <time datetime="2026-01-01T08:00">01 Jan 08:00</time> (synthetic) &middot; Source: field report &middot; Offline copy: synced 2 min ago</p>
+ <p class="muted">Categories (colour-blind-safe set, with labels):</p><div class="cat" id="cat"></div>
+</div>
+
+<h2>2. Check and take it with you</h2>
+<div class="panel">
+ <table id="checks"><thead><tr><th>Mode</th><th>Pair</th><th>Ratio</th><th>Need</th><th>Result</th></tr></thead><tbody></tbody></table>
+ <p><button class="btn primary" id="dlcss" type="button">Download tokens.css</button> <button class="btn" id="dljson" type="button">Download tokens.json</button></p>
+ <p id="note" class="muted" role="status"></p>
+</div>
+
+<h2>3. Measure your existing front end</h2>
+<pre>python ~/.claude/skills/themeable-dashboard-ui/scripts/audit.py src/ --json baseline.json
+# ...apply the skill...
+python ~/.claude/skills/themeable-dashboard-ui/scripts/audit.py src/ --json after.json
+python ~/.claude/skills/themeable-dashboard-ui/scripts/audit.py --compare baseline.json after.json</pre>
+<p class="muted">Counts hard-coded colours, missing reduced-motion and forced-colors rules, removed focus outlines, tiny targets. A text-pattern heuristic: also run axe or Lighthouse and a keyboard-only pass.</p>
+
+<h2>4. Tell us if it worked</h2>
+<p>Open a short GitHub issue: your outcome, the before/after audit numbers, and what was missing. Use synthetic data only, never real people's information.</p>
+<p><a class="btn" href="https://github.com/stcportal00-star/skill-themeable-dashboard-ui/issues/new?template=feedback.yml">Give feedback on GitHub</a></p>
+<p class="muted">Sources and unverified items: <a href="https://github.com/stcportal00-star/skill-themeable-dashboard-ui/blob/main/skills/themeable-dashboard-ui/REFERENCES.md">REFERENCES.md</a>. Nothing on this page sends your colours anywhere.</p>
+</main>
+<script src="engine.js"></script>
+<script>
+(function(){
+var E=window.ThemeEngine,root=document.documentElement,cur=null,dark=false;
+var $=function(i){return document.getElementById(i)};
+var NEUTRAL='#3d4f5c';
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function render(){
+  var opt=$('critOn').checked?{critical:$('crit').value}:{};
+  opt.strict=$('strict').checked;cur=E.build($('brand').value,opt);
+  var t=cur.modes[dark?'dark':'light'];
+  Object.keys(t).forEach(function(k){root.style.setProperty('--'+k,t[k])});
+  var tb=$('checks').querySelector('tbody');tb.innerHTML=cur.checks.map(function(c){
+    return '<tr><td>'+c.mode+'</td><td>'+esc(c.pair)+'</td><td>'+c.ratio+'</td><td>'+c.need+'</td><td'+(c.pass?'':' class="f"')+'>'+(c.pass?'PASS':'FAIL')+'</td></tr>'}).join('');
+  var bad=cur.checks.filter(function(c){return!c.pass}).length;
+  var adj=t['brand-fill'].toLowerCase()!==$('brand').value.toLowerCase();
+  $('note').textContent=(bad?bad+' pair(s) cannot be met: choose another colour. ':'All '+cur.checks.length+' pairs pass. ')+(adj?'Your brand colour was adjusted to '+t['brand-fill']+' for this mode (hue kept); use the exact colour for logos only.':'');
+  $('cat').innerHTML=E.CATEGORICAL.slice(0,5).map(function(c,i){return'<span style="background:'+c+';color:#000">&#9632; Series '+(i+1)+'</span>'}).join('');
+  $('mode').textContent=dark?'Dark':'Light';$('mode').setAttribute('aria-pressed',dark);
+  root.style.colorScheme=dark?'dark':'light';
+}
+function dl(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
+['brand','crit','critOn','strict'].forEach(function(i){$(i).addEventListener('input',render)});
+$('mode').addEventListener('click',function(){dark=!dark;render()});
+$('reset').addEventListener('click',function(){$('brand').value=NEUTRAL;$('critOn').checked=false;render()});
+$('dlcss').addEventListener('click',function(){dl('tokens.css',E.toCss(cur.modes),'text/css')});
+$('dljson').addEventListener('click',function(){var o={};['light','dark'].forEach(function(m){o[m]={};Object.keys(cur.modes[m]).forEach(function(k){o[m][k]={$type:'color',$value:cur.modes[m][k]}})});dl('tokens.json',JSON.stringify(o,null,1),'application/json')});
+$('brand').value=NEUTRAL;render();
+})();
+</script>
+</body>
+</html>
