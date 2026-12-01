@@ -114,7 +114,9 @@ jobs:
         id: analyze
         continue-on-error: true
         working-directory: ci/flutter/app
-        run: flutter analyze
+        # infos are not fatal: recent Flutter deprecates package:flutter/material.dart in favour of package:material_ui (seen in CI on stable);
+        # warnings and errors still fail the job
+        run: flutter analyze --no-fatal-infos
       - name: flutter test
         id: test
         continue-on-error: true
