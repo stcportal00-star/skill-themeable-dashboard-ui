@@ -1,5 +1,5 @@
 // Flutter recipes (Material 3). Needs app_theme.dart (theme.py --formats flutter).
-// Not compiled by the author: run `flutter analyze` and fix names if your project differs.
+// Analyzed and widget-tested in CI (Flutter stable 3.50.1: labels, minimum size, no overflow at 200% text), never run on a device.
 // Choices: Semantics on custom widgets, status = glyph + text, minimum target from the token, text scales with the system.
 import 'package:flutter/material.dart';
 import 'app_theme.dart';

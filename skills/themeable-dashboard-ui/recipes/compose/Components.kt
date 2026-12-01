@@ -1,5 +1,5 @@
 // Jetpack Compose recipes. Needs AppTheme.kt (theme.py --formats compose-m3) and ThemeColors.kt (compose-colors).
-// Not compiled by the author: build once in Android Studio and fix names/imports if your project differs.
+// Built in CI with Gradle (Compose BOM 2024.10.01), never run on a device: test with TalkBack.
 // Choices: Material 3 components, status = glyph + text, minimum target from the token, TalkBack semantics, live regions for alerts.
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border

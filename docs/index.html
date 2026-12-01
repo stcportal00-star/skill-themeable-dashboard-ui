@@ -80,7 +80,7 @@ details{margin-top:.8rem}summary{cursor:pointer;font-weight:650;padding:.3rem 0}
 .tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
 .fmtlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));gap:.4rem;margin:.6rem 0}
 .badge{display:inline-block;padding:0 .55rem;border:1.5px solid currentColor;border-radius:6px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
-.badge.rendered{color:var(--resolved-text)}.badge.parsed{color:var(--info-text)}.badge.generated{color:var(--alert-text)}
+.badge.rendered,.badge.compiled{color:var(--resolved-text)}.badge.parsed{color:var(--info-text)}.badge.generated{color:var(--alert-text)}
 pre{margin:.8rem 0;padding:1rem;border-radius:10px;overflow:auto;background:#161b22;color:#e6edf3;font:13px/1.5 ui-monospace,Consolas,monospace;tab-size:2}
 pre.code{max-height:22rem}
 .term{position:relative}.term .btn{position:absolute;top:.5rem;right:.5rem;min-height:36px;padding:.2rem .7rem;font-size:.85rem;background:transparent;color:#e6edf3;border-color:#6b7684}
@@ -116,7 +116,7 @@ footer{margin-top:2rem;font-size:.9rem}
  </div>
  <div class="stat" aria-label="Scope"><div><b id="nfmt">23</b>export formats</div><div><b id="nstk">8</b>component stacks</div><div><b id="nrule">33</b>audit rules</div><div><b>40</b>contrast pairs checked</div></div>
  <ul class="pills" aria-label="Highlights">
-  <li>Contrast gated on WCAG 2.2</li><li>Light &middot; Dark &middot; Sunlight</li><li>Python and JavaScript engines agree byte for byte</li><li>Synthetic data only</li>
+  <li>Challenges your brief, then critiques the result</li><li>Contrast gated on WCAG 2.2</li><li>Light &middot; Dark &middot; Sunlight</li><li>Python and JavaScript engines agree byte for byte</li><li>Synthetic data only</li>
  </ul>
 </header>
 
@@ -195,7 +195,7 @@ footer{margin-top:2rem;font-size:.9rem}
 
 <section id="export" aria-labelledby="h-exp" class="rv">
  <h2 id="h-exp">Export to your stack</h2>
- <p class="muted">Pick the family, then the format. The file is generated live from your colour and options. <span class="badge rendered">rendered</span> loaded in a browser and measured, <span class="badge parsed">parsed</span> valid JSON checked in tests, <span class="badge generated">generated</span> text not compiled by the author: build it in your project.</p>
+ <p class="muted">Pick the family, then the format. The file is generated live from your colour and options. <span class="badge rendered">rendered</span> loaded in a browser and measured, <span class="badge compiled">compiled</span> built or type-checked in GitHub Actions on hosted runners (not run on a device), <span class="badge parsed">parsed</span> valid JSON checked in tests, <span class="badge generated">generated</span> text not yet compiled: build it in your project.</p>
  <div class="panel">
   <div class="tabs" id="fam" role="group" aria-label="Stack family"></div>
   <div class="fmtlist" id="fmts" role="group" aria-label="Format"></div>
@@ -213,7 +213,7 @@ footer{margin-top:2rem;font-size:.9rem}
 
 <section id="components" aria-labelledby="h-comp" class="rv">
  <h2 id="h-comp">Six accessible components, in your language</h2>
- <p class="muted">Button, StatusChip, KpiCard, FormField, Alert and ChartFrame (wraps any chart with a takeaway sentence, a data table and provenance). No colour literals: every value is a token. Status is glyph, word and colour. Only the HTML recipe is rendered and audited here; the rest is generated text, not compiled.</p>
+ <p class="muted">Button, StatusChip, KpiCard, FormField, Alert and ChartFrame (wraps any chart with a takeaway sentence, a data table and provenance). No colour literals: every value is a token. Status is glyph, word and colour. The HTML recipe is rendered and checked with axe-core; the other seven are compiled or type-checked in GitHub Actions on every change (not run on devices).</p>
  <div class="panel">
   <div class="tabs" id="stk" role="group" aria-label="Component stack"></div>
   <div class="tabs" id="rfiles" role="group" aria-label="Recipe file"></div>
@@ -229,6 +229,29 @@ footer{margin-top:2rem;font-size:.9rem}
  <div class="panel">
   <div class="tabs" id="imp" role="group" aria-label="Filter by impact"></div>
   <table id="rtab"><thead><tr><th>Impact</th><th>Rule</th><th>WCAG</th><th>What it catches</th></tr></thead><tbody></tbody></table>
+ </div>
+</section>
+
+<section id="decide" aria-labelledby="h-dec" class="rv">
+ <h2 id="h-dec">Decisions, not just pixels</h2>
+ <p class="muted">A screen can pass every check and still be the wrong screen. Before any design, the skill challenges the brief; after the build, a separate critic looks for reasons to reject it. It works in plain words for people who are not designers.</p>
+ <div class="grid">
+  <div class="card"><h3>It asks before it builds</h3><p>Reads your files first, then asks at most five questions a round, each with its recommended answer, why, and what being wrong would cost. &ldquo;I don't know&rdquo; is an answer: it picks the safest default and writes it down as an assumption to test.</p></div>
+  <div class="card"><h3>It challenges once, then respects you</h3><p>Is a screen the right answer, or would paper, SMS or a call do? Who is not in the room? What if it shows wrong or private information? It records the challenge and your decision, and moves on.</p></div>
+  <div class="card"><h3>Every claim says what it stands on</h3><p>Measured, seen with real users, sourced, seen by the reviewer, a rule of thumb, or assumed. A big decision that is hard to undo and rests on an assumption is flagged.</p></div>
+  <div class="card"><h3>A critic that did not make it</h3><p>Findings need evidence, keep what is seen apart from why it matters, name who is affected, and carry Nielsen severity 0 to 4. One reviewer's scores are unreliable, so it merges several passes and says when to go and ask real users.</p></div>
+ </div>
+ <div class="panel">
+  <p><strong>Example, in plain words</strong> (what a non-technical decision maker reads from <code>decisions.py render</code>):</p>
+  <pre class="code" tabindex="0" aria-label="Example decision summary">Decision D1: Send case reminders by SMS
+  We chose: SMS reminder. Other options we looked at: App screen; Paper list.
+  Why: most staff share one basic phone.
+  How sure we are: seen with real users (3 of 5 staff, field visit)
+  Easy to undo? yes
+  Who it affects: field staff on shared phones; clients who receive the message
+  We are assuming: clients read SMS in the local language. How we will find out: ask 5 clients to read a sample.
+  We will look at this again: after the first week</pre>
+  <p class="muted">Synthetic example. Checked rules and sources: <a href="https://github.com/stcportal00-star/skill-themeable-dashboard-ui/blob/main/skills/themeable-dashboard-ui/reference/decisions.md">reference/decisions.md</a>. Not yet measured: whether the challenge actually improves decisions (see BENCHMARKS.md).</p>
  </div>
 </section>
 
@@ -321,7 +344,7 @@ function renderStacks(){
   var files=Object.keys(RECIPES[stackId]);if(files.indexOf(recipeFile)<0)recipeFile=files[0];
   $('rfiles').innerHTML=files.map(function(n){return'<button type="button" class="btn sm" data-rf="'+esc(n)+'" aria-pressed="'+(n===recipeFile)+'">'+esc(n)+'</button>'}).join('');
   $('rcode').textContent=RECIPES[stackId][recipeFile];
-  var ok=stackId==='html';$('rbadge').textContent=ok?'rendered and audited':'generated, not compiled';$('rbadge').className='badge '+(ok?'rendered':'generated');
+  var ok=stackId==='html';$('rbadge').textContent=ok?'rendered, axe-core checked':'compiled in CI';$('rbadge').className='badge '+(ok?'rendered':'compiled');
   $('rcmd').textContent='python scripts/scaffold.py --stack '+STACKCMD[stackId]+' --brand "'+$('brand').value.toUpperCase()+'" --out '+(stackId==='swiftui'?'App/Theme':stackId==='compose'||stackId==='flutter'?'app/ui':'src/ui');
 }
 function renderRules(){

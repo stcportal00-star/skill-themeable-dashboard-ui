@@ -1,5 +1,5 @@
 // React Native / Expo recipes. Needs theme.ts (python theme.py --formats react-native).
-// Not run by the author: test with VoiceOver and TalkBack. Choices: Pressable with a role and a minimum target, status = glyph + text,
+// Type-checked in CI (TypeScript, react-native types), never run on a device: test with VoiceOver and TalkBack. Choices: Pressable with a role and a minimum target, status = glyph + text,
 // text uses the system font scale (allowFontScaling is left on), live regions for alerts.
 import React, { useState } from 'react';
 import { Pressable, Text, TextInput, View, AccessibilityInfo } from 'react-native';

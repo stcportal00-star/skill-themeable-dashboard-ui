@@ -1,5 +1,5 @@
 // SwiftUI recipes. Needs Theme.swift (python theme.py --formats swiftui-theme) for Palette, Space, Radius and .appTheme().
-// Not compiled by the author: build once in Xcode and fix names if your project differs.
+// Type-checked in CI (Swift 6.3.3, macOS runner), never run on a device: build it in Xcode and test with VoiceOver.
 // Choices: system text styles (Dynamic Type), status = glyph + text, minimum target from the token, VoiceOver labels combined sensibly.
 import SwiftUI
 

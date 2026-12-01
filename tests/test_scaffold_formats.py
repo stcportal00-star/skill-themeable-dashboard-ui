@@ -21,7 +21,7 @@ class FormatTests(unittest.TestCase):
         for fid, f in fmts.items():
             for k in ("id", "label", "stack", "file", "verified", "note", "body"):
                 self.assertIn(k, f, fid)
-            self.assertIn(f["verified"], ("rendered", "parsed", "generated"), fid)
+            self.assertIn(f["verified"], ("rendered", "parsed", "compiled", "generated"), fid)
         for strict in (False, True):
             modes, checks = theme.build("#0B6E4F", strict=strict)
             self.assertTrue(all(c["pass"] for c in checks))
@@ -131,6 +131,9 @@ class DocClaimTests(unittest.TestCase):
         self.assertIn("# %d rules" % len(audit_rules.RULES), text)
         modes, checks = theme.build("#0B6E4F")
         self.assertIn("%d pairs are checked" % len(checks), text)
+        for script in ("critique.py", "decisions.py", "design_system.py", "scaffold.py", "audit.py", "theme.py"):
+            self.assertIn(script, text, script)
+            self.assertTrue(os.path.exists(os.path.join(S, script)), script)
 
     def test_scripts_make_no_network_or_shell_calls(self):
         pat = re.compile(r"\bsocket\b|urllib|\brequests\b|subprocess|\beval\(|\bexec\(|os\.system")

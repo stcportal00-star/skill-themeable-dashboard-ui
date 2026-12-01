@@ -7,7 +7,7 @@
 
 Six components in every stack: Button, StatusChip, KpiCard, FormField, Alert, ChartFrame (wraps any chart: takeaway sentence, data table, provenance).
 Web stacks share components.css (no colour literals: every value is a token). Status is never colour alone; missing data renders MISSING.
-Only the html recipe is rendered and tested here; the others are generated text, not compiled (see BENCHMARKS.md).
+The html recipe is rendered and checked with axe-core; the other recipes are compiled or type-checked in CI (see BENCHMARKS.md), not run on devices.
 """
 import argparse
 import os

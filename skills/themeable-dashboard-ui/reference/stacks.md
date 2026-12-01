@@ -1,6 +1,6 @@
 # Stacks: which format, which recipe, how to wire it
 
-Evidence tags: **generated** = produced by `theme.py` and read but not compiled or run by the author; **parsed** = valid JSON checked in tests; **rendered** = loaded in a browser and measured. Every framework API name below is from the author's knowledge and is marked NOT VERIFIED unless a primary page was read; run the project's own build once and fix names.
+Evidence tags: **compiled** = built or type-checked in GitHub Actions on hosted runners (workflow `compile-generated-code`, run 46647494750 on 2026-12-01: Swift 6.3.3, Flutter stable 3.50.1, Android Gradle Plugin 8.7.3 with Kotlin 2.0.21, Compose BOM 2024.10.01, Node 22), never run on a device; **generated** = produced by `theme.py` and read but not compiled; **parsed** = valid JSON checked in tests; **rendered** = loaded in a browser and measured. Every framework API name below is from the author's knowledge and is marked NOT VERIFIED unless a primary page was read; run the project's own build once and fix names.
 
 List everything: `python scripts/theme.py --list-formats`. One command per stack: `python scripts/theme.py --brand "#RRGGBB" --out theme/ --formats <ids>`; components: `python scripts/scaffold.py --stack <stack> --brand "#RRGGBB" --out <dir>`.
 

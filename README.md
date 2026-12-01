@@ -13,6 +13,7 @@ A Claude Code skill for the **whole UX/UI experience on any platform and any sta
 | **6 components x 8 stacks** | Button, StatusChip, KpiCard, FormField, Alert, ChartFrame in HTML, React, Vue, Svelte, SwiftUI, Compose, Flutter, React Native |
 | **A design system that persists** | `design_system.py` writes `MASTER.md` (brief, tokens, rules, decisions log) that later sessions follow |
 | **An audit with file:line** | 33 pinned rules with impact and WCAG references across web, Android, iOS, Flutter, React Native |
+| **A decision layer** | challenge protocol, guided plain-language mode for non-designers, evidence ladder, decision log (`decisions.py`), evidence-bound critique with Nielsen severity and independent passes (`critique.py`), harm review and deceptive-design check |
 | **Contrast you can trust** | 40 pairs checked per profile (text 4.5:1, UI 3:1; sunlight 7:1 and 4.5:1), including focus ring and the on-colour of every status |
 
 ## Commands
@@ -22,12 +23,14 @@ python skills/themeable-dashboard-ui/scripts/theme.py --brand "#0b6e4f" --out th
 python skills/themeable-dashboard-ui/scripts/scaffold.py --stack react --brand "#0b6e4f" --out src/ui
 python skills/themeable-dashboard-ui/scripts/design_system.py --brand "#0b6e4f" --name "My product" --out design-system/
 python skills/themeable-dashboard-ui/scripts/audit.py src/ --json baseline.json     # then --compare baseline.json after.json
+python skills/themeable-dashboard-ui/scripts/decisions.py add --id D1 --decision "..." --options "A|B|C" --chosen A --why "..." --evidence-type user --reversible yes   # then check, render
+python skills/themeable-dashboard-ui/scripts/critique.py template   # fill, then check, merge (3 passes), summary --plain
 ```
 Add a stack without writing code: copy a file in `skills/themeable-dashboard-ui/formats/` and edit the template (syntax in `scripts/render.py`).
 
 ## Honest limits
 - Contrast is gated on WCAG 2.2 ratios; WCAG 3 / APCA are not normative yet. Passing ratios is necessary, not sufficient: run axe or Lighthouse and test with a keyboard and a screen reader.
-- **Only CSS and the HTML recipe are rendered and measured here. JSON formats are parsed. Swift, Kotlin, Dart, TypeScript (React, React Native, MUI), Vue and Svelte output and recipes are generated text that has not been compiled by the author**: build them in your project. Framework API names marked NOT VERIFIED must be checked once.
+- **Compiled in CI, not run on devices.** A GitHub Actions workflow compiles or type-checks the generated output on every change: SwiftUI (type-check, macOS runner), Flutter (analyze and widget tests, including text size 200% and screen-reader labels), Android (Gradle build of Compose and XML resources), and TypeScript, React, MUI, React Native, Vue and Svelte (type-checks), each in three option sets; axe-core runs on the HTML gallery in light and dark. Tailwind, shadcn, SCSS, WPF/WinUI, Matplotlib and Chart.js outputs are still only generated text. Framework API names marked NOT VERIFIED must be checked once.
 - `audit.py` is a text-pattern heuristic and cannot see rendered contrast, focus order or screen-reader output.
 - Non-colour token values (scale, spacing, radius, targets) are declared starting values, not an official scale.
 - DTCG colour value shape, Power BI theme keys and several framework option names are NOT VERIFIED (see `REFERENCES.md`, format notes).

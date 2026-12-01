@@ -3,8 +3,8 @@ id: android-m3
 label: Android Material 3 theme (themes.xml, view-based apps)
 stack: android
 file: themes.xml
-verified: generated
-note: Maps tokens to Material 3 colour attributes. Save the first block as res/values/themes.xml and the second as res/values-night/themes.xml. Attribute names follow Material Components for Android as known to the author; NOT VERIFIED against the version you use. Needs colors.xml.
+verified: compiled
+note: Maps tokens to Material 3 colour attributes. Save the first block as res/values/themes.xml and the second as res/values-night/themes.xml. Attribute names follow Material Components for Android as known to the author; NOT VERIFIED against the version you use. Needs colors.xml. Compiled in GitHub Actions on hosted runners (never run on a device).
 ---
 <!-- res/values/themes.xml -->
 <resources xmlns:tools="http://schemas.android.com/tools">
