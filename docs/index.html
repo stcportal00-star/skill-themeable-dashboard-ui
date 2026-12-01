@@ -3,25 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>themeable-dashboard-ui: accessible UX/UI in your own brand, any platform</title>
-<meta name="description" content="A Claude Code skill for the whole UX/UI experience: your brand colour in, accessible light, dark and sunlight themes out, for web, Android and iOS. Built for humanitarian and emergency use.">
+<title>themeable-dashboard-ui: accessible UX/UI in your own brand, any platform, any stack</title>
+<meta name="description" content="A Claude Code skill for the whole UX/UI experience: one brand colour in, accessible light, dark and sunlight themes out for 23 stacks (Tailwind, shadcn, React, Vue, Svelte, SwiftUI, Compose, Flutter, React Native, Power BI, chart libraries), accessible components, a design system and an audit with file:line findings.">
 <style>
-:root{--base:#fff;--raised:#f4f4f4;--text:#222;--text-muted:#595959;--border-control:#767676;--line:#ddd;--brand-fill:#0b6e4f;--on-brand:#fff;--brand-text:#0b6e4f;--critical-fill:#c9302d;--critical-text:#b02a27;--alert-fill:#b45309;--alert-text:#92400e;--resolved-fill:#2e7d32;--resolved-text:#1b5e20;--r:12px;--dur:.5s}
+:root{--base:#fff;--raised:#f4f4f4;--text:#222;--text-muted:#595959;--border-control:#767676;--line:#ddd;--brand-fill:#0b6e4f;--on-brand:#fff;--brand-text:#0b6e4f;--focus:#0b6e4f;--critical-fill:#c9302d;--critical-text:#b02a27;--alert-fill:#b45309;--alert-text:#92400e;--resolved-fill:#2e7d32;--resolved-text:#1b5e20;--info-fill:#1a5fb4;--info-text:#1a5fb4;
+ --rs:6px;--rm:10px;--rl:16px;--target:44px;--gap:.75rem;--fs-lg:1.25rem;--fs-3xl:1.95rem;--dur:.5s}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--base);color:var(--text)}
-main{max-width:64rem;margin:0 auto;padding:0 1.25rem 3rem}
+main{max-width:66rem;margin:0 auto;padding:0 1.25rem 3rem}
 h1{font-size:clamp(2rem,5.5vw,3.4rem);line-height:1.1;margin:.4rem 0 .8rem;letter-spacing:-.02em}
 h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:0 0 .4rem;letter-spacing:-.01em}
 h3{font-size:1.05rem;margin:.6rem 0 .2rem}
 a{color:var(--brand-text)}
 section{margin-top:3.5rem}
-.lead{font-size:1.15rem;max-width:42rem}
+.lead{font-size:1.15rem;max-width:44rem}
 .muted{color:var(--text-muted)}
 .eyebrow{display:inline-block;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-text)}
 .sr{position:absolute;left:-9999px}
-
-/* hero */
 .hero{position:relative;overflow:hidden;border-radius:0 0 28px 28px;margin:0 -1.25rem;padding:3rem 1.25rem 2.5rem;background:color-mix(in srgb,var(--brand-fill) 6%,var(--base))}
 .hero>*{position:relative}
 .blob{position:absolute!important;inset:auto -6rem -9rem auto;width:30rem;height:30rem;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--brand-fill),transparent 70%);opacity:.18;animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
@@ -30,41 +29,39 @@ section{margin-top:3.5rem}
 .cta{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0 1rem}
 .pills{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:1rem 0 0;list-style:none}
 .pills li{padding:.25rem .75rem;border:1.5px solid var(--border-control);border-radius:99px;font-size:.88rem;font-weight:600;background:var(--base)}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.5rem 1.1rem;border:2px solid var(--border-control);border-radius:10px;background:var(--raised);color:var(--text);font:inherit;font-weight:650;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.stat{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;margin-top:1.4rem}
+.stat div{min-width:6rem}.stat b{display:block;font-size:2.1rem;line-height:1;color:var(--brand-text);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:var(--target);padding:.4rem 1.1rem;border:2px solid var(--border-control);border-radius:var(--rm);background:var(--raised);color:var(--text);font:inherit;font-weight:650;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.14)}
 .btn.primary{background:var(--brand-fill);color:var(--on-brand);border-color:var(--brand-fill)}
 .btn[aria-pressed=true]{border-color:var(--brand-fill);box-shadow:inset 0 -3px 0 var(--brand-fill)}
-.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--brand-text);outline-offset:2px}
-
-/* cards */
+.btn.sm{min-height:36px;padding:.2rem .8rem;font-size:.9rem}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,pre:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin-top:1.2rem}
-.card{background:var(--raised);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;transition:transform .2s,box-shadow .2s}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:var(--rl);padding:1.1rem;transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .ico{width:2.4rem;height:2.4rem;border-radius:10px;display:grid;place-items:center;background:var(--brand-fill);color:var(--on-brand)}
 .ico svg{width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card p{margin:.2rem 0 0;font-size:.95rem}
-
-/* studio */
-.panel{background:var(--raised);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem;margin:1rem 0}
+.panel{background:var(--raised);border:1px solid var(--line);border-radius:var(--rl);padding:1.1rem;margin:1rem 0}
 .row{display:flex;flex-wrap:wrap;gap:1rem;align-items:end}
 label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.2rem}
-input[type=color]{width:56px;height:44px;padding:2px;border:2px solid var(--border-control);border-radius:8px;background:var(--base);cursor:pointer}
+input[type=color]{width:56px;height:var(--target);padding:2px;border:2px solid var(--border-control);border-radius:8px;background:var(--base);cursor:pointer}
 input[type=checkbox]{width:28px;height:28px;accent-color:var(--brand-fill);vertical-align:middle}
+input[type=text],select{min-height:var(--target);padding:.3rem .6rem;border:2px solid var(--border-control);border-radius:8px;background:var(--base);color:var(--text);font:inherit}
 .sw{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem}
 .sw button{width:44px;height:44px;border-radius:50%;border:3px solid var(--base);box-shadow:0 0 0 2px var(--border-control);cursor:pointer;transition:transform .15s}
 .sw button:hover{transform:scale(1.12)}
-.frame{margin:1rem auto;border:1px solid var(--line);border-radius:18px;background:var(--base);box-shadow:0 12px 36px rgba(0,0,0,.14);overflow:hidden;transition:max-width .4s;max-width:100%}
+.frame{margin:1rem auto;border:1px solid var(--line);border-radius:calc(var(--rl) + 2px);background:var(--base);box-shadow:0 12px 36px rgba(0,0,0,.14);overflow:hidden;transition:max-width .4s;max-width:100%}
 .frame.phone{max-width:23rem}
 .bar{display:flex;align-items:center;gap:.6rem;padding:.65rem 1rem;background:var(--brand-fill);color:var(--on-brand);font-weight:700}
 .bar i{width:.7rem;height:.7rem;border-radius:50%;background:currentColor;opacity:.55}
 .body{padding:1rem}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.75rem}
-.kpi{background:var(--raised);border:1px solid var(--line);border-left:6px solid var(--brand-fill);border-radius:8px;padding:.6rem .8rem}
-.kpi b{font-size:1.7rem;display:block;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:var(--gap)}
+.kpi{background:var(--raised);border:1px solid var(--line);border-left:6px solid var(--brand-fill);border-radius:var(--rs);padding:.6rem .8rem}
+.kpi b{font-size:var(--fs-3xl);display:block;font-variant-numeric:tabular-nums;line-height:1.2}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin-top:1rem}
-.chart{background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem}
+.chart{background:var(--raised);border:1px solid var(--line);border-radius:var(--rs);padding:.7rem .8rem}
 .chart svg{width:100%;height:auto;display:block}
 .chart text{fill:var(--text);font:600 12px system-ui,sans-serif}
 .chart .mu{fill:var(--text-muted);font-weight:500}
@@ -74,40 +71,32 @@ input[type=checkbox]{width:28px;height:28px;accent-color:var(--brand-fill);verti
 .chart .ln{fill:none;stroke:var(--brand-fill);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:400;animation:draw 1.2s ease-out both}
 @keyframes draw{from{stroke-dashoffset:400}}
 .chip{display:inline-flex;gap:.35rem;align-items:center;padding:.1rem .65rem;border-radius:99px;border:2px solid;font-weight:650;font-size:.88rem;background:var(--base)}
-.chip.critical{color:var(--critical-text);border-color:var(--critical-fill)}.chip.alert{color:var(--alert-text);border-color:var(--alert-fill)}.chip.resolved{color:var(--resolved-text);border-color:var(--resolved-fill)}
+.chip.critical{color:var(--critical-text);border-color:var(--critical-fill)}.chip.alert{color:var(--alert-text);border-color:var(--alert-fill)}.chip.resolved{color:var(--resolved-text);border-color:var(--resolved-fill)}.chip.info{color:var(--info-text);border-color:var(--info-fill)}
 .beacon{animation:pulse 1s ease-in-out 3}@keyframes pulse{50%{box-shadow:0 0 0 6px var(--critical-fill)}}
 .cat{display:flex;gap:.4rem;flex-wrap:wrap}.cat span{padding:.25rem .6rem;border:2px solid var(--text);border-radius:6px;font-weight:650;font-size:.85rem;color:#000}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
 #checks td.f{color:var(--critical-text);font-weight:700}
 details{margin-top:.8rem}summary{cursor:pointer;font-weight:650;padding:.3rem 0}
-
-/* export */
-pre{margin:.8rem 0;padding:1rem;border-radius:10px;overflow:auto;background:#161b22;color:#e6edf3;font:13px/1.5 ui-monospace,Consolas,monospace}
-pre.code{max-height:16rem}
-.term{position:relative}
-.term .btn{position:absolute;top:.5rem;right:.5rem;min-height:36px;padding:.2rem .7rem;font-size:.85rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.fmtlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));gap:.4rem;margin:.6rem 0}
+.badge{display:inline-block;padding:0 .55rem;border:1.5px solid currentColor;border-radius:6px;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.badge.rendered{color:var(--resolved-text)}.badge.parsed{color:var(--info-text)}.badge.generated{color:var(--alert-text)}
+pre{margin:.8rem 0;padding:1rem;border-radius:10px;overflow:auto;background:#161b22;color:#e6edf3;font:13px/1.5 ui-monospace,Consolas,monospace;tab-size:2}
+pre.code{max-height:22rem}
+.term{position:relative}.term .btn{position:absolute;top:.5rem;right:.5rem;min-height:36px;padding:.2rem .7rem;font-size:.85rem;background:transparent;color:#e6edf3;border-color:#6b7684}
 .term pre{padding-right:6rem}
-
-/* steps */
+.imp{display:inline-block;min-width:4.8rem;text-align:center;padding:0 .4rem;border:1.5px solid currentColor;border-radius:6px;font-size:.75rem;font-weight:800}
+.imp.HIGH{color:var(--critical-text)}.imp.MEDIUM{color:var(--alert-text)}.imp.LOW,.imp.NIT{color:var(--text-muted)}
 .steps{counter-reset:s;display:grid;gap:1rem;margin-top:1.2rem;padding:0;list-style:none}
 .steps li{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;gap:.8rem;align-items:start}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--brand-fill);color:var(--on-brand);font-weight:800}
 .steps h3{margin-top:.1rem}
-
-/* feedback band */
 .band{margin-top:3.5rem;border-radius:20px;padding:2rem 1.5rem;text-align:center;background:var(--brand-fill);color:var(--on-brand)}
-.band h2{margin-bottom:.5rem}
-.band .btn{background:var(--base);color:var(--text);border-color:var(--base)}
+.band h2{margin-bottom:.5rem}.band .btn{background:var(--base);color:var(--text);border-color:var(--base)}
 footer{margin-top:2rem;font-size:.9rem}
-
-/* scroll reveal (content stays visible without JS) */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity var(--dur),transform var(--dur)}
 .js .rv.in{opacity:1;transform:none}
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}
-}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
 @media (forced-colors:active){.btn,.chip,.card,.panel,.kpi,.frame{border:2px solid CanvasText}.blob{display:none}}
 @media (max-width:30rem){.steps li{grid-template-columns:2.4rem 1fr}}
 </style>
@@ -117,15 +106,17 @@ footer{margin-top:2rem;font-size:.9rem}
 <header class="hero">
  <div class="blob" aria-hidden="true"></div><div class="blob b2" aria-hidden="true"></div>
  <span class="eyebrow">Claude Code skill &middot; open source &middot; MIT</span>
- <h1>Your brand. Any screen.<br>Readable in the worst conditions.</h1>
- <p class="lead">A skill for the <strong>whole UX/UI experience</strong>: screens, charts, maps, icons and motion on web, Android, iOS, desktop and print. Give it one brand colour and an outcome; get accessible light, dark and sunlight themes, ready-to-use tokens, and a measured result. Built for humanitarian, crisis and emergency work. No organisation's identity is built in.</p>
+ <h1>Your brand. Your stack.<br>Readable in the worst conditions.</h1>
+ <p class="lead">Give the skill one brand colour and an outcome. It derives accessible light, dark and sunlight themes, exports them to the stack you already use, scaffolds accessible components in your language, writes a design system that later sessions follow, and audits your code with file and line numbers. Built for humanitarian, crisis and emergency work. No organisation's identity is built in.</p>
  <div class="cta">
   <a class="btn primary" href="downloads/themeable-dashboard-ui.zip">&#11015; Download the skill (.zip)</a>
   <a class="btn" href="#studio">Try your colours</a>
+  <a class="btn" href="#export">Pick your stack</a>
   <a class="btn" href="https://github.com/stcportal00-star/skill-themeable-dashboard-ui">View on GitHub</a>
  </div>
+ <div class="stat" aria-label="Scope"><div><b id="nfmt">23</b>export formats</div><div><b id="nstk">8</b>component stacks</div><div><b id="nrule">33</b>audit rules</div><div><b>40</b>contrast pairs checked</div></div>
  <ul class="pills" aria-label="Highlights">
-  <li>Contrast gated on WCAG 2.2</li><li>Light &middot; Dark &middot; Sunlight</li><li>CSS &middot; Android &middot; Compose &middot; SwiftUI</li><li>Synthetic data only</li>
+  <li>Contrast gated on WCAG 2.2</li><li>Light &middot; Dark &middot; Sunlight</li><li>Python and JavaScript engines agree byte for byte</li><li>Synthetic data only</li>
  </ul>
 </header>
 
@@ -133,29 +124,35 @@ footer{margin-top:2rem;font-size:.9rem}
  <h2 id="h-what">What it does for you</h2>
  <p class="muted">You state who uses it, on what device, in what conditions and how sensitive the data is. The skill does the rest and shows its evidence.</p>
  <div class="grid">
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div><h3>Theme from one colour</h3><p>Colours are fitted until text reaches 4.5:1 and UI parts 3:1. Anything that cannot be met is reported, not hidden.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="12" height="9" rx="1"/><rect x="15" y="9" width="6" height="11" rx="1"/><path d="M7 18h4"/></svg></div><h3>Any platform</h3><p>Share intent, not pixels: one set of tokens, adapted to web, iOS, Android, tablet, kiosk and print.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Visuals chosen by task</h3><p>Table, bars, line, map or diagram, picked from what the reader must decide. Honest axes, MISSING shown as missing.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h4l3-8 3 16 3-8h2"/></svg></div><h3>Motion that serves</h3><p>Explains change, never blocks work. Reduced-motion and the three-flashes limit are built in.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 17H3z"/><path d="M12 10v4M12 17v.5"/></svg></div><h3>Crisis profile</h3><p>Glanceable status, data age and source, alert discipline, offline use, stress-proof input, privacy of people at risk.</p></div>
-  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l5 5L21 6"/></svg></div><h3>Measured, not claimed</h3><p>An audit script counts problems before and after, so you can see whether it worked.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div><h3>Theme from one colour</h3><p>Fitted until text reaches 4.5:1 and UI parts 3:1, with focus ring and on-colours for every status. What cannot be met is reported, not hidden.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Every stack you use</h3><p>Tailwind, shadcn/ui, MUI, TypeScript, SwiftUI, Compose, Flutter, React Native, WPF/WinUI, Power BI and five chart libraries, from one template folder you can extend.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div><h3>Components in your language</h3><p>Button, status chip, KPI card, form field, alert and chart frame in HTML, React, Vue, Svelte, SwiftUI, Compose, Flutter and React Native. Status is never colour alone; missing is MISSING.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></div><h3>A design system that persists</h3><p>MASTER.md holds the brief, the tokens, the rules and a decisions log, so the next session builds the same product instead of a new one.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l5 5L21 6"/></svg></div><h3>Audit with file and line</h3><p>33 pinned rules with impact levels and WCAG references across web, Android, iOS, Flutter and React Native. Before/after counts show whether it worked.</p></div>
+  <div class="card"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 17H3z"/><path d="M12 10v4M12 17v.5"/></svg></div><h3>Crisis profile by default</h3><p>Glanceable status, data age and source, alert discipline, offline use, stress-proof input and privacy of people at risk.</p></div>
  </div>
 </section>
 
 <section id="studio" aria-labelledby="h-studio" class="rv">
  <h2 id="h-studio">Try your theme</h2>
- <p class="muted">Everything on this page, and the files you download, follow the colour you pick. Nothing is sent anywhere.</p>
+ <p class="muted">Everything on this page, and the files you download, follow what you pick. Nothing is sent anywhere.</p>
  <div class="panel">
   <div class="row">
    <div><label for="brand">Brand colour</label><input id="brand" type="color" value="#0b6e4f"></div>
    <div><label for="crit">Critical (optional)</label><input id="crit" type="color" value="#c1121f"> <input id="critOn" type="checkbox" aria-label="use my critical colour"></div>
    <div><label for="strict">Sunlight / high contrast</label><input id="strict" type="checkbox"></div>
-   <div><span class="sr" id="lm">Mode</span><button class="btn" id="mode" type="button" aria-pressed="false" aria-describedby="lm">Light</button></div>
-   <div><button class="btn" id="dev" type="button" aria-pressed="false">Desktop</button></div>
-   <div><button class="btn" id="reset" type="button">Neutral default</button></div>
+   <div><label for="density">Density</label><select id="density"><option value="comfortable">Comfortable (44 px)</option><option value="compact">Compact (32 px)</option><option value="touch">Touch (56 px)</option></select></div>
+   <div><label for="radius">Corners</label><select id="radius"><option value="soft">Soft</option><option value="sharp">Sharp</option><option value="round">Round</option></select></div>
+   <div><label for="scale">Type scale</label><select id="scale"><option value="1.125">Tight (1.125)</option><option value="1.25" selected>Balanced (1.25)</option><option value="1.333">Expressive (1.333)</option></select></div>
+   <div><label for="font">Your font (optional)</label><input id="font" type="text" placeholder="e.g. Atkinson Hyperlegible" size="22"></div>
+  </div>
+  <div class="row" style="margin-top:.8rem">
+   <span class="sr" id="lm">Mode</span><button class="btn" id="mode" type="button" aria-pressed="false" aria-describedby="lm">Light</button>
+   <button class="btn" id="dev" type="button" aria-pressed="false">Desktop</button>
+   <button class="btn" id="reset" type="button">Neutral default</button>
   </div>
   <div class="sw" id="sw" role="group" aria-label="Example brand colours"></div>
-  <p class="muted">The sunlight profile raises the targets to 7:1 and 4.5:1, for tablets used outdoors. If your colour had to be adjusted, the note below says what changed.</p>
+  <p class="muted">The sunlight profile raises the targets to 7:1 and 4.5:1 for tablets used outdoors. If your colour had to be adjusted, the note under the export says what changed. Corners, density and type scale are declared starting values to tune with your users.</p>
  </div>
 
  <div class="frame" id="frame" role="group" aria-label="Preview with synthetic data">
@@ -166,7 +163,7 @@ footer{margin-top:2rem;font-size:.9rem}
     <div class="kpi"><span class="muted">Overdue</span><b>9</b></div>
     <div class="kpi"><span class="muted">Closed this week</span><b>41</b></div>
    </div>
-   <p><span class="chip critical beacon">&#9650; Critical: overdue</span> <span class="chip alert">&#9679; Open</span> <span class="chip resolved">&#10003; Resolved</span></p>
+   <p><span class="chip critical beacon">&#9650; Critical: overdue</span> <span class="chip alert">&#9679; Open</span> <span class="chip resolved">&#10003; Resolved</span> <span class="chip info">&#8505; Referred</span></p>
    <div class="two">
     <figure class="chart" style="margin:0">
      <figcaption><b>Open cases by area</b> <span class="muted">(synthetic)</span></figcaption>
@@ -196,33 +193,56 @@ footer{margin-top:2rem;font-size:.9rem}
  </div>
 </section>
 
-<section aria-labelledby="h-take" class="rv">
- <h2 id="h-take">Check it and take it with you</h2>
+<section id="export" aria-labelledby="h-exp" class="rv">
+ <h2 id="h-exp">Export to your stack</h2>
+ <p class="muted">Pick the family, then the format. The file is generated live from your colour and options. <span class="badge rendered">rendered</span> loaded in a browser and measured, <span class="badge parsed">parsed</span> valid JSON checked in tests, <span class="badge generated">generated</span> text not compiled by the author: build it in your project.</p>
  <div class="panel">
-  <div class="row" id="fmt" role="group" aria-label="Export format">
-   <button class="btn" type="button" data-f="css" aria-pressed="true">CSS</button>
-   <button class="btn" type="button" data-f="json" aria-pressed="false">Design tokens JSON</button>
-   <button class="btn" type="button" data-f="android" aria-pressed="false">Android XML</button>
-   <button class="btn" type="button" data-f="compose" aria-pressed="false">Compose</button>
-   <button class="btn" type="button" data-f="swift" aria-pressed="false">SwiftUI</button>
-  </div>
+  <div class="tabs" id="fam" role="group" aria-label="Stack family"></div>
+  <div class="fmtlist" id="fmts" role="group" aria-label="Format"></div>
+  <p><strong id="fname"></strong> <span id="fbadge" class="badge generated"></span></p>
+  <p class="muted" id="fnote"></p>
   <pre class="code" id="code" tabindex="0" aria-label="Generated file preview"></pre>
-  <p><button class="btn primary" id="dl" type="button">&#11015; Download file</button> <button class="btn" id="cp" type="button">Copy</button> <span id="cpmsg" class="muted" role="status"></span></p>
+  <p><button class="btn primary" id="dl" type="button">&#11015; Download file</button> <button class="btn" id="cp" type="button">Copy</button> <button class="btn" id="cpcli" type="button">Copy the command</button> <span id="cpmsg" class="muted" role="status"></span></p>
   <p id="note" role="status"></p>
   <details><summary id="sum">Contrast checks</summary>
    <table id="checks"><thead><tr><th>Mode</th><th>Pair</th><th>Ratio</th><th>Need</th><th>Result</th></tr></thead><tbody></tbody></table>
   </details>
-  <p class="muted">Android and iOS files are generated and text-tested, not compiled or run on a device here.</p>
+  <p class="muted" id="exerr" role="status"></p>
+ </div>
+</section>
+
+<section id="components" aria-labelledby="h-comp" class="rv">
+ <h2 id="h-comp">Six accessible components, in your language</h2>
+ <p class="muted">Button, StatusChip, KpiCard, FormField, Alert and ChartFrame (wraps any chart with a takeaway sentence, a data table and provenance). No colour literals: every value is a token. Status is glyph, word and colour. Only the HTML recipe is rendered and audited here; the rest is generated text, not compiled.</p>
+ <div class="panel">
+  <div class="tabs" id="stk" role="group" aria-label="Component stack"></div>
+  <div class="tabs" id="rfiles" role="group" aria-label="Recipe file"></div>
+  <p><span id="rbadge" class="badge generated"></span> <code id="rcmd"></code></p>
+  <pre class="code" id="rcode" tabindex="0" aria-label="Recipe source"></pre>
+  <p><button class="btn" id="rcp" type="button">Copy file</button> <span id="rmsg" class="muted" role="status"></span></p>
+ </div>
+</section>
+
+<section id="rules" aria-labelledby="h-rules" class="rv">
+ <h2 id="h-rules">Audit rules, pinned and explained</h2>
+ <p class="muted">Findings come as <code>file:line [IMPACT] rule-id</code> with the fix. A text-pattern heuristic: it cannot see rendered contrast, focus order or screen-reader output, so keep running axe or Lighthouse, a keyboard pass and a screen reader.</p>
+ <div class="panel">
+  <div class="tabs" id="imp" role="group" aria-label="Filter by impact"></div>
+  <table id="rtab"><thead><tr><th>Impact</th><th>Rule</th><th>WCAG</th><th>What it catches</th></tr></thead><tbody></tbody></table>
  </div>
 </section>
 
 <section aria-labelledby="h-how" class="rv">
- <h2 id="h-how">Get started in three steps</h2>
+ <h2 id="h-how">Get started in four steps</h2>
  <ol class="steps">
   <li><div><h3>Install</h3><div class="term"><pre id="i1">unzip themeable-dashboard-ui.zip -d ~/.claude/skills/</pre><button class="btn" type="button" data-copy="i1">Copy</button></div></div></li>
-  <li><div><h3>Measure what you have</h3><div class="term"><pre id="i2">python ~/.claude/skills/themeable-dashboard-ui/scripts/audit.py src/ --json baseline.json</pre><button class="btn" type="button" data-copy="i2">Copy</button></div><p class="muted">Counts hard-coded colours, missing reduced-motion and forced-colors rules, removed focus outlines, tiny targets. A text-pattern heuristic: also run axe or Lighthouse and a keyboard-only pass.</p></div></li>
-  <li><div><h3>Apply, then compare</h3><div class="term"><pre id="i3">python ~/.claude/skills/themeable-dashboard-ui/scripts/audit.py src/ --json after.json
-python ~/.claude/skills/themeable-dashboard-ui/scripts/audit.py --compare baseline.json after.json</pre><button class="btn" type="button" data-copy="i3">Copy</button></div></div></li>
+  <li><div><h3>Plan the design system</h3><div class="term"><pre id="i2">python scripts/design_system.py --brand "#0b6e4f" --name "My product" --out design-system/</pre><button class="btn" type="button" data-copy="i2">Copy</button></div></div></li>
+  <li><div><h3>Export the theme and scaffold components</h3><div class="term"><pre id="i3">python scripts/theme.py --brand "#0b6e4f" --out theme/ --formats tailwind-v4,shadcn
+python scripts/scaffold.py --stack react --brand "#0b6e4f" --out src/ui</pre><button class="btn" type="button" data-copy="i3">Copy</button></div></div></li>
+  <li><div><h3>Audit before and after</h3><div class="term"><pre id="i4">python scripts/audit.py src/ --json baseline.json
+# ...apply the skill...
+python scripts/audit.py src/ --json after.json
+python scripts/audit.py --compare baseline.json after.json</pre><button class="btn" type="button" data-copy="i4">Copy</button></div><p class="muted">Then run axe or Lighthouse, a keyboard-only pass and a screen reader, and test the task with real users.</p></div></li>
  </ol>
 </section>
 
@@ -231,32 +251,33 @@ python ~/.claude/skills/themeable-dashboard-ui/scripts/audit.py --compare baseli
  <p>Open a short GitHub issue: your outcome, the before/after audit numbers, and what was missing. Synthetic data only, never real people's information.</p>
  <a class="btn" href="https://github.com/stcportal00-star/skill-themeable-dashboard-ui/issues/new?template=feedback.yml">Give feedback on GitHub</a>
 </div>
-<footer class="muted">Sources and unverified items: <a href="https://github.com/stcportal00-star/skill-themeable-dashboard-ui/blob/main/skills/themeable-dashboard-ui/REFERENCES.md">REFERENCES.md</a>. Nothing on this page sends your colours anywhere.</footer>
+<footer class="muted">Sources and unverified items: <a href="https://github.com/stcportal00-star/skill-themeable-dashboard-ui/blob/main/skills/themeable-dashboard-ui/REFERENCES.md">REFERENCES.md</a> &middot; How it is benchmarked: <a href="https://github.com/stcportal00-star/skill-themeable-dashboard-ui/blob/main/BENCHMARKS.md">BENCHMARKS.md</a> &middot; What the scripts do: <a href="https://github.com/stcportal00-star/skill-themeable-dashboard-ui/blob/main/SECURITY.md">SECURITY.md</a>. Nothing on this page sends your colours anywhere.</footer>
 </main>
 <script src="engine.js"></script>
 <script>
 (function(){
 document.documentElement.classList.add('js');
-var E=window.ThemeEngine,root=document.documentElement,cur=null,fmt='css';
-var dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+var E=window.ThemeEngine,root=document.documentElement,cur=null,sysd=null,meta=null,dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+var RECIPES=null,RULES=null,fmtId='css',family='all',stackId='html',recipeFile=null,impact='ALL';
 var $=function(i){return document.getElementById(i)};
 var NEUTRAL='#3d4f5c';
 var EXAMPLES=[['#0b6e4f','Green'],['#1a5fb4','Blue'],['#7b2d8e','Purple'],['#c2410c','Orange'],['#0e7490','Teal'],['#be185d','Magenta']];
+var FAMILIES=[['all','All'],['web','Web'],['mobile','Mobile'],['desktop','Desktop'],['charts','Charts'],['design','BI and design']];
+var FAMMAP={web:['web'],mobile:['ios','android','mobile'],desktop:['desktop'],charts:['charts'],design:['bi','design']};
+var STACKNAMES={html:'HTML',react:'React',vue:'Vue',svelte:'Svelte',swiftui:'SwiftUI',compose:'Compose','react-native':'React Native',flutter:'Flutter'};
+var STACKCMD={html:'html',react:'react',vue:'vue',svelte:'svelte',swiftui:'swiftui',compose:'compose',flutter:'flutter','react-native':'react-native'};
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-var NAMES={css:'tokens.css',json:'tokens.json',android:'colors.xml',compose:'ThemeColors.kt',swift:'ThemeColors.swift'};
-function gen(){
-  if(fmt==='css')return E.toCss(cur.modes);
-  if(fmt==='android')return E.toAndroid(cur.modes);
-  if(fmt==='compose')return E.toCompose(cur.modes);
-  if(fmt==='swift')return E.toSwift(cur.modes);
-  var o={};['light','dark'].forEach(function(m){o[m]={};Object.keys(cur.modes[m]).forEach(function(k){o[m][k]={$type:'color',$value:cur.modes[m][k]}})});
-  return JSON.stringify(o,null,1);
-}
-function render(){
-  var opt=$('critOn').checked?{critical:$('crit').value}:{};
-  opt.strict=$('strict').checked;cur=E.build($('brand').value,opt);
+function opts(){return{strict:$('strict').checked,density:$('density').value,radius:$('radius').value,scale:parseFloat($('scale').value),fontSans:$('font').value.trim()||undefined}}
+function apply(){
+  var o=opts(),co=$('critOn').checked?{critical:$('crit').value}:{};
+  co.strict=o.strict;cur=E.build($('brand').value,co);sysd=E.system(o);
+  meta={brand:$('brand').value.toUpperCase(),strict:o.strict,profile:o.strict?'sunlight, 7:1':'standard, 4.5:1'};
   var t=cur.modes[dark?'dark':'light'];
   Object.keys(t).forEach(function(k){root.style.setProperty('--'+k,t[k])});
+  var rd=sysd.radius,ty=sysd.type;
+  root.style.setProperty('--rs',rd[0].px+'px');root.style.setProperty('--rm',rd[1].px+'px');root.style.setProperty('--rl',rd[2].px+'px');
+  root.style.setProperty('--target',sysd.misc[0].px+'px');root.style.setProperty('--gap',sysd.space[2].px+'px');
+  root.style.setProperty('--fs-lg',ty[3].rem+'rem');root.style.setProperty('--fs-3xl',ty[5].rem+'rem');
   var tb=$('checks').querySelector('tbody');tb.innerHTML=cur.checks.map(function(c){
     return '<tr><td>'+c.mode+'</td><td>'+esc(c.pair)+'</td><td>'+c.ratio+'</td><td>'+c.need+'</td><td'+(c.pass?'':' class="f"')+'>'+(c.pass?'PASS':'FAIL')+'</td></tr>'}).join('');
   var bad=cur.checks.filter(function(c){return!c.pass}).length;
@@ -266,29 +287,78 @@ function render(){
   $('cat').innerHTML=E.CATEGORICAL.slice(0,5).map(function(c,i){return'<span style="background:'+c+'">&#9632; Series '+(i+1)+'</span>'}).join('');
   $('mode').textContent=dark?'Dark':'Light';$('mode').setAttribute('aria-pressed',dark);
   root.style.colorScheme=dark?'dark':'light';
-  $('code').textContent=gen();
+  showFormat();
 }
-function dl(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
-function copy(text,msgEl,ok){
-  var done=function(){msgEl.textContent=ok;setTimeout(function(){msgEl.textContent=''},2000)};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){msgEl.textContent='Copy blocked: select the text instead.'})}
-  else{msgEl.textContent='Copy not available: select the text instead.'}
+function groups(){var f=E.formats();return Object.keys(f).filter(function(id){return family==='all'||FAMMAP[family].indexOf(f[id].stack)>=0}).sort()}
+function renderFamilies(){
+  $('fam').innerHTML=FAMILIES.map(function(f){return'<button type="button" class="btn sm" data-fam="'+f[0]+'" aria-pressed="'+(family===f[0])+'">'+f[1]+'</button>'}).join('');
+}
+function renderFormats(){
+  var f=E.formats(),ids=groups();if(ids.indexOf(fmtId)<0)fmtId=ids[0];
+  $('fmts').innerHTML=ids.map(function(id){return'<button type="button" class="btn sm" data-fmt="'+id+'" aria-pressed="'+(id===fmtId)+'">'+esc(id)+'</button>'}).join('');
+}
+function gen(){return E.exportFormat(fmtId,cur.modes,sysd,meta)}
+function cliText(){
+  var o=opts(),a='python scripts/theme.py --brand "'+$('brand').value.toUpperCase()+'" --out theme/ --formats '+fmtId;
+  if(o.strict)a+=' --strict';if(o.density!=='comfortable')a+=' --density '+o.density;if(o.radius!=='soft')a+=' --radius '+o.radius;
+  if(o.scale!==1.25)a+=' --scale '+o.scale;if(o.fontSans)a+=' --font "'+o.fontSans+'"';return a;
+}
+function showFormat(){
+  var f=E.formats()[fmtId];if(!f||!cur)return;
+  try{$('code').textContent=gen();$('exerr').textContent=''}catch(e){$('code').textContent='';$('exerr').textContent='Could not generate this format: '+e.message}
+  $('fname').textContent=f.file+' · '+f.label;$('fbadge').textContent=f.verified;$('fbadge').className='badge '+f.verified;$('fnote').textContent=f.note;
+  renderFormats();
+}
+function dl(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
+function say(el,msg,ok){el.textContent=msg;setTimeout(function(){el.textContent=''},2200)}
+function copy(text,el,okmsg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){say(el,okmsg)},function(){say(el,'Copy blocked: select the text instead.')})}
+  else say(el,'Copy not available: select the text instead.');
+}
+function renderStacks(){
+  var ORDER=['html','react','vue','svelte','swiftui','compose','flutter','react-native'];
+  $('stk').innerHTML=ORDER.filter(function(s){return RECIPES[s]}).map(function(s){return'<button type="button" class="btn sm" data-stk="'+s+'" aria-pressed="'+(s===stackId)+'">'+(STACKNAMES[s]||s)+'</button>'}).join('');
+  var files=Object.keys(RECIPES[stackId]);if(files.indexOf(recipeFile)<0)recipeFile=files[0];
+  $('rfiles').innerHTML=files.map(function(n){return'<button type="button" class="btn sm" data-rf="'+esc(n)+'" aria-pressed="'+(n===recipeFile)+'">'+esc(n)+'</button>'}).join('');
+  $('rcode').textContent=RECIPES[stackId][recipeFile];
+  var ok=stackId==='html';$('rbadge').textContent=ok?'rendered and audited':'generated, not compiled';$('rbadge').className='badge '+(ok?'rendered':'generated');
+  $('rcmd').textContent='python scripts/scaffold.py --stack '+STACKCMD[stackId]+' --brand "'+$('brand').value.toUpperCase()+'" --out '+(stackId==='swiftui'?'App/Theme':stackId==='compose'||stackId==='flutter'?'app/ui':'src/ui');
+}
+function renderRules(){
+  var levels=['ALL','HIGH','MEDIUM','LOW'];
+  $('imp').innerHTML=levels.map(function(l){var n=l==='ALL'?RULES.length:RULES.filter(function(r){return r.impact===l}).length;return'<button type="button" class="btn sm" data-imp="'+l+'" aria-pressed="'+(impact===l)+'">'+l+' ('+n+')</button>'}).join('');
+  var rows=RULES.filter(function(r){return impact==='ALL'||r.impact===impact}).sort(function(a,b){var o={HIGH:0,MEDIUM:1,LOW:2,NIT:3};return o[a.impact]-o[b.impact]||(a.id<b.id?-1:1)});
+  $('rtab').querySelector('tbody').innerHTML=rows.map(function(r){return'<tr><td><span class="imp '+r.impact+'">'+r.impact+'</span></td><td><code>'+esc(r.id)+'</code></td><td>'+esc(r.wcag||'')+'</td><td>'+esc(r.title)+'<br><span class="muted">Fix: '+esc(r.fix)+'</span></td></tr>'}).join('');
 }
 $('sw').innerHTML=EXAMPLES.map(function(e){return'<button type="button" data-c="'+e[0]+'" style="background:'+e[0]+'" aria-label="Try '+e[1]+' '+e[0]+'"></button>'}).join('');
-$('sw').addEventListener('click',function(ev){var b=ev.target.closest('button');if(b){$('brand').value=b.getAttribute('data-c');render()}});
-['brand','crit','critOn','strict'].forEach(function(i){$(i).addEventListener('input',render)});
-$('mode').addEventListener('click',function(){dark=!dark;render()});
+$('sw').addEventListener('click',function(ev){var b=ev.target.closest('button');if(b){$('brand').value=b.getAttribute('data-c');apply();if(RECIPES)renderStacks()}});
+['brand','crit','critOn','strict','density','radius','scale','font'].forEach(function(i){$(i).addEventListener('input',function(){apply();if(RECIPES)renderStacks()})});
+$('mode').addEventListener('click',function(){dark=!dark;apply()});
 $('dev').addEventListener('click',function(){var p=$('frame').classList.toggle('phone');$('dev').textContent=p?'Phone':'Desktop';$('dev').setAttribute('aria-pressed',p)});
-$('reset').addEventListener('click',function(){$('brand').value=NEUTRAL;$('critOn').checked=false;$('strict').checked=false;render()});
-$('fmt').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;fmt=b.getAttribute('data-f');
-  Array.prototype.forEach.call($('fmt').children,function(x){x.setAttribute('aria-pressed',x===b)});render()});
-$('dl').addEventListener('click',function(){dl(NAMES[fmt],gen(),'text/plain')});
+$('reset').addEventListener('click',function(){$('brand').value=NEUTRAL;$('critOn').checked=false;$('strict').checked=false;$('density').value='comfortable';$('radius').value='soft';$('scale').value='1.25';$('font').value='';apply();if(RECIPES)renderStacks()});
+$('fam').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;family=b.getAttribute('data-fam');renderFamilies();showFormat()});
+$('fmts').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;fmtId=b.getAttribute('data-fmt');showFormat()});
+$('dl').addEventListener('click',function(){var f=E.formats()[fmtId];if(f)dl(f.file,gen())});
 $('cp').addEventListener('click',function(){copy(gen(),$('cpmsg'),'Copied')});
+$('cpcli').addEventListener('click',function(){copy(cliText(),$('cpmsg'),'Command copied')});
+$('stk').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;stackId=b.getAttribute('data-stk');recipeFile=null;renderStacks()});
+$('rfiles').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;recipeFile=b.getAttribute('data-rf');renderStacks()});
+$('rcp').addEventListener('click',function(){copy(RECIPES[stackId][recipeFile],$('rmsg'),'Copied')});
+$('imp').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;impact=b.getAttribute('data-imp');renderRules()});
 Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.addEventListener('click',function(){
   var txt=$(b.getAttribute('data-copy')).textContent;
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},2000)},function(){b.textContent='Select text'})}
   else{b.textContent='Select text'}})});
-$('brand').value=NEUTRAL;render();
+$('brand').value=NEUTRAL;
+Promise.all([fetch('formats.json'),fetch('recipes.json'),fetch('rules.json')]).then(function(r){
+  if(!r[0].ok||!r[1].ok||!r[2].ok)throw new Error('bundle');return Promise.all([r[0].json(),r[1].json(),r[2].json()])}).then(function(d){
+  E.setFormats(d[0]);RECIPES=d[1];RULES=d[2];
+  $('nfmt').textContent=Object.keys(d[0]).length;$('nstk').textContent=Object.keys(d[1]).length;$('nrule').textContent=d[2].length;
+  renderFamilies();apply();renderStacks();renderRules();
+}).catch(function(){
+  apply();
+  $('exerr').textContent='The format bundles could not be loaded (open this page over http, not as a local file). The theme preview above still works.';
+});
 if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
   Array.prototype.forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});

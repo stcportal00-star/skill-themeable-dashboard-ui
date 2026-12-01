@@ -13,11 +13,15 @@ Evidence tags: **A** primary page read in full by a research subagent on 2026-11
 
 | # | Benchmark | Definition | Status |
 |---|---|---|---|
-| 1 | Contrast gate | every text/UI pair meets WCAG 2.2 ratios in light, dark and sunlight profiles, for the user's own brand colour | **Built, measured** (test across 5 brands, both profiles; 26 pairs per mode) |
+| 1 | Contrast gate | every text/UI pair meets WCAG 2.2 ratios in light, dark and sunlight profiles, for the user's own brand colour | **Built, measured** (test across 5 brands, both profiles; 20 pairs per mode, 40 in total) |
 | 2 | Python / JS parity | the two theme engines give identical CSS, Android, Compose, SwiftUI and JSON output | **Built, measured** (node parity test) |
+| 2b | Format parity | all 23 formats render byte-identically in Python and JavaScript for 5 brands and option sets (density, radius, scale, font, sunlight) | **Built, measured** (node parity test) |
+| 2c | Scaffold audit | the 8 component recipes pass the 33-rule audit with zero findings; no colour literals; status never colour alone; missing renders MISSING | **Built, measured by the heuristic audit only** |
+| 2d | Rendered check | the HTML recipe, in light and dark, has no text under 4.5:1, no target under 24 px, no unnamed control, border parts at 3:1 or more (in-app browser, 2026-12-01) | **Built, measured once, not automated** |
+| 2e | Doc claims | counts quoted in SKILL.md (formats, rules, contrast pairs) match the code; scripts contain no network or shell calls | **Built, measured** |
 | 3 | Audit counts | `audit.py` before vs after: hard-coded colours, missing reduced-motion/forced-colors, removed focus outlines, tiny targets, small text | **Built; text-pattern heuristic only** (cannot see rendered contrast) |
 | 4 | Real accessibility tools | axe or Lighthouse score, keyboard-only pass, screen-reader pass on a delivered screen | **Missing: not run** |
-| 5 | Native builds | generated Android XML, Compose and SwiftUI compile and render on a device | **Missing: text-tested only** |
+| 5 | Native and framework builds | the generated Android XML, Compose, SwiftUI, Flutter, React Native, TypeScript, Vue and Svelte output compiles and renders (no Swift, Kotlin, Dart or TypeScript toolchain on the author's machine) | **Missing: text-tested only** |
 | 6 | Owner acceptance by degree | the owner rates each delivered UI 1 / .75 / .5 / .25 / 0 (or NA); mean with a bootstrap interval over sessions; same rubric as the sibling skill | **Missing: no ratings yet** |
 | 7 | With vs without the skill | the same three briefs (dashboard, form, chart page) built with and without the skill; compare audit counts, contrast failures, acceptance | **Missing** |
 | 8 | Trigger accuracy | 20 queries (should/should not trigger), 60/40 split, 3 runs | **Missing** |

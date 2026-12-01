@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Component recipes (plain HTML, synthetic data)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  body { margin: 0; padding: var(--space-5); background: var(--base); color: var(--text); font: var(--text-base) / var(--text-base-lh) var(--font-sans); }
+  section { margin-bottom: var(--space-7); display: grid; gap: var(--space-3); max-width: 40rem; }
+  h1, h2 { margin: 0; }
+</style>
+</head>
+<body>
+<h1>Component recipes</h1>
+
+<section aria-labelledby="h-btn"><h2 id="h-btn">Button</h2>
+  <div><button class="btn" type="button">Default</button> <button class="btn btn--primary" type="button">Primary</button> <button class="btn btn--critical" type="button">Delete case</button> <button class="btn" type="button" aria-disabled="true">Disabled</button></div>
+</section>
+
+<section aria-labelledby="h-chip"><h2 id="h-chip">Status chip (glyph + text, never colour alone)</h2>
+  <div>
+    <span class="chip chip--critical"><span aria-hidden="true">&#9650;</span>Overdue</span>
+    <span class="chip chip--alert"><span aria-hidden="true">&#9679;</span>Open</span>
+    <span class="chip chip--resolved"><span aria-hidden="true">&#10003;</span>Resolved</span>
+    <span class="chip chip--info"><span aria-hidden="true">&#8505;</span>Referred</span>
+  </div>
+</section>
+
+<section aria-labelledby="h-kpi"><h2 id="h-kpi">KPI card (age and source shown; missing is MISSING)</h2>
+  <div class="kpi" role="group" aria-label="Open cases"><p class="kpi__label">Open cases</p><p class="kpi__value">128</p><p class="kpi__delta">+4 since last week</p><p class="kpi__meta">As of <time datetime="2026-01-01T08:00">01 Jan 08:00</time> &middot; Source: field report (synthetic)</p></div>
+  <div class="kpi" role="group" aria-label="Referrals"><p class="kpi__label">Referrals</p><p class="kpi__value">MISSING</p><p class="kpi__meta">Source not reporting since 28 Dec</p></div>
+</section>
+
+<section aria-labelledby="h-form"><h2 id="h-form">Form field (label, hint, error linked)</h2>
+  <div class="field" data-invalid="true">
+    <label class="field__label" for="age">Age in years (required)</label>
+    <span class="field__hint" id="age-hint">Whole number, 0 to 120</span>
+    <input class="field__control" id="age" type="text" inputmode="numeric" required aria-invalid="true" aria-describedby="age-hint age-err" value="abc">
+    <span class="field__error" id="age-err"><span aria-hidden="true">&#9650; </span>Enter a number between 0 and 120</span>
+  </div>
+</section>
+
+<section aria-labelledby="h-alert"><h2 id="h-alert">Alert (role alert only for critical)</h2>
+  <div class="alert alert--critical" role="alert"><span aria-hidden="true">&#9650;</span><div class="alert__body"><p class="alert__title">Sync failed</p>Changes are saved on this device and will upload when you are online.</div><button type="button" class="alert__close" aria-label="Dismiss">&times;</button></div>
+  <div class="alert alert--resolved" role="status"><span aria-hidden="true">&#10003;</span><div class="alert__body"><p class="alert__title">Synced</p>All cases are up to date.</div></div>
+</section>
+
+<section aria-labelledby="h-chart"><h2 id="h-chart">Chart frame (takeaway, table, provenance)</h2>
+  <figure class="chart-frame">
+    <figcaption><p class="chart-frame__title">Open cases by area</p><p class="chart-frame__takeaway">Area A has the most open cases (42 of 128).</p></figcaption>
+    <svg viewBox="0 0 280 60" role="img" aria-label="Bar chart of open cases by area: A 42, B 31, C 24" width="100%">
+      <rect x="40" y="4" width="200" height="14" style="fill:var(--brand-fill)"/><text x="0" y="15" style="fill:var(--text)" font-size="11">Area A</text>
+      <rect x="40" y="22" width="148" height="14" style="fill:var(--brand-fill)"/><text x="0" y="33" style="fill:var(--text)" font-size="11">Area B</text>
+      <rect x="40" y="40" width="114" height="14" style="fill:var(--brand-fill)"/><text x="0" y="51" style="fill:var(--text)" font-size="11">Area C</text>
+    </svg>
+    <details><summary>Data table</summary><table><caption class="sr-only">Open cases by area</caption><thead><tr><th scope="col">Area</th><th scope="col">Open</th></tr></thead><tbody><tr><td>A</td><td>42</td></tr><tr><td>B</td><td>31</td></tr><tr><td>C</td><td>24</td></tr></tbody></table></details>
+    <p class="chart-frame__meta">As of <time datetime="2026-01-01T08:00">01 Jan 08:00</time> &middot; Source: field report (synthetic)</p>
+  </figure>
+</section>
+</body>
+</html>

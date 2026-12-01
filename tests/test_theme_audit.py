@@ -34,13 +34,13 @@ class T(unittest.TestCase):
         d = tempfile.mkdtemp()
         open(os.path.join(d, "Screen.kt"), "w").write("val c = Color(0xFF112233)")
         open(os.path.join(d, "ThemeColors.kt"), "w").write("val c = Color(0xFF445566)")
-        self.assertEqual(audit.scan(d)["hardcoded_colours"], 1)
+        self.assertEqual(audit.scan(d)[0]["hardcoded_colours"], 1)
 
     def test_audit_counts(self):
         d = tempfile.mkdtemp()
         open(os.path.join(d, "a.css"), "w").write("a{color:#fff;outline:none;transition:all 1s}button{height:10px}p{font-size:10px}")
         open(os.path.join(d, "tokens.css"), "w").write(":root{--x:#123456}")
-        m = audit.scan(d)
+        m, _ = audit.scan(d)
         self.assertEqual(m["hardcoded_colours"], 1)
         self.assertEqual((m["outline_removed"], m["tiny_targets"], m["small_text"], m["no_reduced_motion"]), (1, 1, 1, 1))
 

@@ -1,65 +1,146 @@
 #!/usr/bin/env python3
-"""Measure how well a front-end follows the theme contract. Stdlib only, read-only.
+"""Rule-based front-end audit with file:line findings. Read-only, stdlib only. Heuristics on text, not a browser or device test.
 
-  python audit.py src/ --json baseline.json
-  python audit.py src/ --json after.json && python audit.py --compare baseline.json after.json
+  python audit.py src/                           # findings (file:line, impact, rule id, WCAG ref, fix) + summary
+  python audit.py src/ --json baseline.json      # same, plus counts for before/after
+  python audit.py --compare baseline.json after.json
+  python audit.py --rules                        # list every rule, with the SHA-256 that pins the rule set
+  python audit.py src/ --min-impact MEDIUM --fail-on HIGH
 
-Counts (measured, by text pattern; a heuristic, not a browser test):
-  hardcoded_colours   hex/rgb()/hsl()/Color(0x..) values outside generated token files (tokens*, ThemeColors.*, colors.xml are skipped)
-  no_reduced_motion   1 if animations/transitions exist but no prefers-reduced-motion rule
-  no_forced_colors    1 if no forced-colors rule
-  outline_removed     'outline: none/0' occurrences (focus indicator risk)
-  tiny_targets        width/height/min-* under 24px on button/a/input rules
-  small_text          font-size under 12px
-Lower is better. Run in a browser too (axe / Lighthouse): this script cannot see rendered contrast.
+Covers web (html, css, scss, js/ts, jsx/tsx, vue, svelte), Android (xml, kt), iOS (swift), Flutter (dart), React Native.
+Skips generated token files. Always add a real browser/device pass too: axe or Lighthouse, a keyboard-only pass, a screen reader.
+Impact: HIGH blocks people, MEDIUM hurts people, LOW is risk or polish. Lower counts are better.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
 import sys
 
-EXT = (".css", ".html", ".htm", ".js", ".mjs", ".jsx", ".ts", ".tsx", ".vue", ".svelte", ".xml", ".kt", ".swift")
-COLOUR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\brgba?\([^)]*\)|\bhsla?\([^)]*\)|Color\(0x[0-9A-Fa-f]{6,8}\)")
-SKIP_DIRS = {"node_modules", ".git", "dist", "build", "vendor", "__pycache__"}
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import audit_rules as AR  # noqa: E402
+
+SKIP_DIRS = {"node_modules", ".git", "dist", "build", "vendor", "__pycache__", ".gradle", "Pods", ".dart_tool", ".next", ".svelte-kit"}
+EXT = tuple(sorted({e for r in AR.RULES for e in r.get("exts", ())}))
+SKIP_PREFIX = ("tokens", "ThemeColors", "colors.xml")
+LEGACY = {"hard-coded-colour": "hardcoded_colours", "outline-removed": "outline_removed", "tiny-target": "tiny_targets", "small-text": "small_text",
+          "reduced-motion-missing": "no_reduced_motion", "forced-colors-missing": "no_forced_colors"}
+TARGET_DP = 44  # declared minimum target; the generated tokens use the same value
+
+
+def rules_sha():
+    return hashlib.sha256(open(os.path.join(HERE, "audit_rules.py"), "rb").read()).hexdigest()
+
+
+def _compiled():
+    out = []
+    for r in AR.RULES:
+        c = dict(r)
+        for key in ("re", "when", "unless"):
+            if key in r:
+                c[key] = re.compile(r[key], r.get("flags", 0))
+        out.append(c)
+    return out
+
+
+def _line(text, pos):
+    return text.count("\n", 0, pos) + 1
+
+
+def _read(path):
+    try:
+        return open(path, encoding="utf8", errors="replace").read()
+    except OSError:
+        return None
 
 
 def scan(root):
-    m = dict(files=0, hardcoded_colours=0, no_reduced_motion=0, no_forced_colors=0, outline_removed=0,
-             tiny_targets=0, small_text=0)
-    css_all = ""
+    rules = _compiled()
+    files, findings = [], []
     for d, dirs, fs in os.walk(root):
         dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
         for f in fs:
-            if not f.endswith(EXT):
-                continue
-            try:
-                s = open(os.path.join(d, f), encoding="utf8", errors="replace").read()
-            except OSError:
-                continue
-            m["files"] += 1
-            if f.startswith(("tokens", "ThemeColors", "colors.xml")):
-                continue
-            css_all += s
-            m["hardcoded_colours"] += len(COLOUR.findall(s))
-            m["outline_removed"] += len(re.findall(r"outline\s*:\s*(none|0)\b", s))
-            m["small_text"] += sum(1 for v in re.findall(r"font-size\s*:\s*(\d+(?:\.\d+)?)px", s) if float(v) < 12)
-            for rule in re.findall(r"(?:button|\ba\b|input|\.btn)[^{]*\{([^}]*)\}", s):
-                for v in re.findall(r"(?:min-)?(?:width|height)\s*:\s*(\d+(?:\.\d+)?)px", rule):
-                    if float(v) < 24:
-                        m["tiny_targets"] += 1
-    uses_motion = re.search(r"\banimation\s*:|\btransition\s*:|@keyframes", css_all)
-    m["no_reduced_motion"] = int(bool(uses_motion) and "prefers-reduced-motion" not in css_all)
-    m["no_forced_colors"] = int("forced-colors" not in css_all)
-    return m
+            if f.endswith(EXT):
+                files.append(os.path.join(d, f))
+    texts = {}
+    for p in files:
+        t = _read(p)
+        if t is None:
+            continue
+        name = os.path.basename(p)
+        if name.startswith(SKIP_PREFIX) or "generated by theme.py" in t[:400]:
+            continue
+        texts[p] = t
+    rel = lambda p: os.path.relpath(p, root).replace("\\", "/")  # noqa: E731
+
+    def add(rule, path, line, snippet=""):
+        findings.append({"rule": rule["id"], "impact": rule["impact"], "file": rel(path), "line": line, "wcag": rule.get("wcag", ""),
+                         "title": rule["title"], "fix": rule["fix"], "snippet": re.sub(r"\s+", " ", snippet)[:80]})
+
+    for r in rules:
+        exts = r.get("exts", ())
+        scope = [(p, t) for p, t in texts.items() if p.endswith(exts)]
+        kind = r.get("kind", "match")
+        if kind in ("project_absent", "file_absent"):  # web-only checks: React Native has no CSS media queries
+            scope = [(p, t) for p, t in scope if "react-native" not in t[:3000]]
+        if kind == "match":
+            for p, t in scope if "re" in r else []:
+                for m in r["re"].finditer(t):
+                    if r.get("custom") == "android_target" and int(m.group(2)) >= TARGET_DP:
+                        continue
+                    add(r, p, _line(t, m.start()), m.group(0))
+            if r.get("custom") == "tiny_target":
+                for p, t in scope:
+                    for m in re.finditer(r"(?:button|\ba\b|input|\.btn)[^{]*\{([^}]*)\}", t):
+                        for v in re.finditer(r"(?:min-)?(?:width|height)\s*:\s*(\d+(?:\.\d+)?)px", m.group(1)):
+                            if float(v.group(1)) < 24:
+                                add(r, p, _line(t, m.start(1) + v.start()), v.group(0))
+        elif kind == "project_absent" and scope:
+            joined = "\n".join(t for _, t in scope)
+            if r["when"].search(joined) and not r["unless"].search(joined):
+                for p, t in scope:
+                    m = r["when"].search(t)
+                    if m:
+                        add(r, p, _line(t, m.start()), m.group(0))
+                        break
+        elif kind == "file_absent":
+            for p, t in scope:
+                if r["when"].search(t) and not r["unless"].search(t):
+                    add(r, p, 1)
+    findings.sort(key=lambda x: (AR.IMPACT_ORDER[x["impact"]], x["file"], x["line"]))
+    m = {"files": len(texts), "rules_sha256": rules_sha(), "total_findings": len(findings),
+         "by_impact": {k: sum(1 for x in findings if x["impact"] == k) for k in AR.IMPACT_ORDER},
+         "by_rule": {}}
+    for x in findings:
+        m["by_rule"][x["rule"]] = m["by_rule"].get(x["rule"], 0) + 1
+    for rid, key in LEGACY.items():
+        m[key] = m["by_rule"].get(rid, 0)
+    return m, findings
 
 
 def compare(b, a):
     worse = 0
-    for k in ("hardcoded_colours", "no_reduced_motion", "no_forced_colors", "outline_removed", "tiny_targets", "small_text"):
-        d = a[k] - b[k]
-        worse += d > 0
-        print("%-20s before %-5s after %-5s %s" % (k, b[k], a[k], "better" if d < 0 else "worse" if d > 0 else "same"))
+    ids = sorted(set(b.get("by_rule", {})) | set(a.get("by_rule", {})))
+    if not ids:  # baseline from the first version of this tool: legacy counters only
+        ids = None
+    if ids is None:
+        for k in LEGACY.values():
+            d = a.get(k, 0) - b.get(k, 0)
+            worse += d > 0
+            print("%-22s before %-5s after %-5s %s" % (k, b.get(k, 0), a.get(k, 0), "better" if d < 0 else "worse" if d > 0 else "same"))
+        return 1 if worse else 0
+    for k in AR.IMPACT_ORDER:
+        d = a["by_impact"].get(k, 0) - b["by_impact"].get(k, 0)
+        print("%-8s before %-5s after %-5s %s" % (k, b["by_impact"].get(k, 0), a["by_impact"].get(k, 0), "better" if d < 0 else "worse" if d > 0 else "same"))
+    for rid in ids:
+        x, y = b["by_rule"].get(rid, 0), a["by_rule"].get(rid, 0)
+        if x != y:
+            worse += y > x
+            print("  %-34s %4d -> %-4d %s" % (rid, x, y, "better" if y < x else "worse"))
+    if a.get("rules_sha256") != b.get("rules_sha256"):
+        print("NOTE: the rule set changed between the two runs; counts are not strictly comparable.")
     return 1 if worse else 0
 
 
@@ -68,18 +149,34 @@ def main(argv=None):
     ap.add_argument("path", nargs="?")
     ap.add_argument("--json")
     ap.add_argument("--compare", nargs=2, metavar=("BEFORE", "AFTER"))
+    ap.add_argument("--rules", action="store_true")
+    ap.add_argument("--min-impact", choices=list(AR.IMPACT_ORDER), default="LOW")
+    ap.add_argument("--fail-on", choices=list(AR.IMPACT_ORDER))
+    ap.add_argument("--quiet", action="store_true", help="summary only")
     a = ap.parse_args(argv)
+    if a.rules:
+        print("rule set sha256 %s" % rules_sha())
+        for r in sorted(AR.RULES, key=lambda r: (AR.IMPACT_ORDER[r["impact"]], r["id"])):
+            print("%-7s %-34s %-14s %s" % (r["impact"], r["id"], r.get("wcag", ""), r["title"]))
+        return 0
     if a.compare:
         return compare(*(json.load(open(p, encoding="utf8")) for p in a.compare))
     if not a.path:
         ap.error("path required")
-    m = scan(a.path)
-    print(json.dumps(m))
-    if a.json:
-        json.dump(m, open(a.json, "w", encoding="utf8"), indent=1)
+    m, findings = scan(a.path)
     if m["files"] == 0:
         print("MISSING: no front-end files found under", a.path)
         return 2
+    shown = [f for f in findings if AR.IMPACT_ORDER[f["impact"]] <= AR.IMPACT_ORDER[a.min_impact]]
+    if not a.quiet:
+        for f in shown:
+            print("%s:%d  [%s] %s  %s%s" % (f["file"], f["line"], f["impact"], f["rule"], f["title"], (" (WCAG %s)" % f["wcag"]) if f["wcag"] else ""))
+            print("    fix: %s" % f["fix"])
+    print(json.dumps({k: v for k, v in m.items() if k != "by_rule"}))
+    if a.json:
+        json.dump(dict(m, findings=findings), open(a.json, "w", encoding="utf8"), indent=1)
+    if a.fail_on and any(AR.IMPACT_ORDER[f["impact"]] <= AR.IMPACT_ORDER[a.fail_on] for f in findings):
+        return 1
     return 0
 
 

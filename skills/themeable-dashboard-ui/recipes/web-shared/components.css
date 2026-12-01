@@ -1,0 +1,70 @@
+/* Shared by the html, react, vue and svelte recipes. Needs tokens.css (python theme.py --brand ... --out .). No colour is written here: every value is a token. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--target-min); min-width: var(--target-min); padding: var(--space-2) var(--space-4);
+  border: var(--border-width-strong) solid var(--border-control); border-radius: var(--radius-md);
+  background: var(--raised); color: var(--text); font: inherit; font-weight: 600; cursor: pointer;
+  transition: background var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard);
+}
+.btn:hover { box-shadow: var(--shadow-sm); }
+.btn:focus-visible, .field__control:focus-visible, .alert__close:focus-visible, .chart-frame summary:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus); outline-offset: var(--focus-ring-offset);
+}
+.btn--primary { background: var(--brand-fill); color: var(--on-brand); border-color: var(--brand-fill); }
+.btn--critical { background: var(--critical-fill); color: var(--on-critical); border-color: var(--critical-fill); }
+.btn[aria-disabled="true"], .btn:disabled { opacity: .6; cursor: not-allowed; box-shadow: none; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: var(--space-1); padding: 0 var(--space-3);
+  border: var(--border-width-strong) solid currentColor; border-radius: var(--radius-full);
+  background: var(--base); font-size: var(--text-sm); font-weight: 600; line-height: var(--text-sm-lh);
+}
+.chip--critical { color: var(--critical-text); border-color: var(--critical-fill); }
+.chip--alert { color: var(--alert-text); border-color: var(--alert-fill); }
+.chip--resolved { color: var(--resolved-text); border-color: var(--resolved-fill); }
+.chip--info { color: var(--info-text); border-color: var(--info-fill); }
+
+.kpi {
+  background: var(--raised); border: var(--border-width) solid var(--line); border-left: var(--space-2) solid var(--brand-fill);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-family: var(--font-sans);
+}
+.kpi__label { color: var(--text-muted); font-size: var(--text-sm); margin: 0; }
+.kpi__value { margin: 0; font-size: var(--text-3xl); font-variant-numeric: tabular-nums; line-height: var(--text-3xl-lh); font-weight: 700; }
+.kpi__delta { margin: 0; font-size: var(--text-sm); }
+.kpi__meta { margin: var(--space-1) 0 0; color: var(--text-muted); font-size: var(--text-xs); }
+
+.field { display: grid; gap: var(--space-1); font-family: var(--font-sans); }
+.field__label { font-weight: 600; }
+.field__hint { color: var(--text-muted); font-size: var(--text-sm); }
+.field__control {
+  min-height: var(--target-min); padding: var(--space-2) var(--space-3); font: inherit; color: var(--text); background: var(--base);
+  border: var(--border-width-strong) solid var(--border-control); border-radius: var(--radius-md);
+}
+.field[data-invalid="true"] .field__control { border-color: var(--critical-fill); }
+.field__error { color: var(--critical-text); font-size: var(--text-sm); font-weight: 600; }
+
+.alert {
+  display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-3) var(--space-4);
+  background: var(--raised); border: var(--border-width-strong) solid currentColor; border-left-width: var(--space-2);
+  border-radius: var(--radius-md); font-family: var(--font-sans);
+}
+.alert__body { flex: 1; color: var(--text); }
+.alert__title { margin: 0; font-weight: 700; }
+.alert--critical { color: var(--critical-text); border-color: var(--critical-fill); }
+.alert--alert { color: var(--alert-text); border-color: var(--alert-fill); }
+.alert--resolved { color: var(--resolved-text); border-color: var(--resolved-fill); }
+.alert--info { color: var(--info-text); border-color: var(--info-fill); }
+.alert__close { min-height: var(--target-pointer-min); min-width: var(--target-pointer-min); background: transparent; border: 0; color: var(--text); cursor: pointer; font-size: var(--text-lg); }
+
+.chart-frame { margin: 0; padding: var(--space-4); background: var(--raised); border: var(--border-width) solid var(--line); border-radius: var(--radius-lg); font-family: var(--font-sans); }
+.chart-frame figcaption { margin-bottom: var(--space-2); }
+.chart-frame__title { margin: 0; font-weight: 700; }
+.chart-frame__takeaway { margin: 0; color: var(--text); }
+.chart-frame__meta { margin: var(--space-2) 0 0; color: var(--text-muted); font-size: var(--text-sm); }
+.chart-frame table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.chart-frame th, .chart-frame td { text-align: left; padding: var(--space-1) var(--space-2); border-bottom: var(--border-width) solid var(--line); }
+
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+@media (forced-colors: active) { .btn, .chip, .kpi, .field__control, .alert, .chart-frame { border: 2px solid CanvasText; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

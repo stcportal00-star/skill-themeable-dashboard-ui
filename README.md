@@ -1,29 +1,45 @@
 # themeable-dashboard-ui
 
-A Claude Code skill for the **whole UX/UI experience on any platform** (web, iOS, Android, desktop, tablet, kiosk, print): screens, forms, charts, maps, diagrams, tables, icons and animation. It is driven by **your outcome** and **your brand**, and built for humanitarian, crisis and emergency use. (The repo name is historical.) No organisation's identity is built in: give it a brand colour and it derives an accessible light and dark theme, then checks the result.
+A Claude Code skill for the **whole UX/UI experience on any platform and any stack**: screens, forms, charts, maps, tables, icons and motion. It is driven by **your outcome** and **your brand**, and built for humanitarian, crisis and emergency use. (The repo name is historical.) No organisation's identity is built in: give it a brand colour and it derives accessible light, dark and sunlight themes, exports them to the stack you use, scaffolds accessible components, writes a design system, and audits your code.
 
-- **Try it**: open `docs/index.html` (pick colours, see contrast results, download `tokens.css`).
+- **Try it**: https://stcportal00-star.github.io/skill-themeable-dashboard-ui/ (pick colours and personality, see contrast results, export any of 23 formats, read the component recipes and the audit rules).
 - **Download**: `docs/downloads/themeable-dashboard-ui.zip`; unzip into `~/.claude/skills/`.
-- **Export tokens** for web (CSS), Android (XML, Compose) and iOS (SwiftUI) from one brand colour. Generated mobile files are not compiled here; test them in your app.
-- **Theme from the command line**: `python skills/themeable-dashboard-ui/scripts/theme.py --brand "#RRGGBB" --out theme/ --check`.
-- **Measure your front end** (before/after): `scripts/audit.py`.
-- **Feedback**: open an issue with the "Feedback" template. Synthetic data only.
+
+## What you get
+| | |
+|---|---|
+| **23 export formats** | CSS, SCSS, Tailwind v3 and v4, shadcn/ui, TypeScript tokens, MUI, React Native, Flutter, SwiftUI (colours and adaptive theme), Jetpack Compose (colours and Material 3), Android XML and Material 3 themes, WPF/WinUI/MAUI, Power BI, Vega-Lite, Plotly, ECharts, Chart.js, Matplotlib, DTCG JSON (Figma, Tokens Studio, Style Dictionary v4) |
+| **Tokens beyond colour** | modular type scale, spacing, radius, shadows, z-index, breakpoints, minimum targets, motion, fonts; personality by `--density`, `--radius`, `--scale`, `--font` |
+| **6 components x 8 stacks** | Button, StatusChip, KpiCard, FormField, Alert, ChartFrame in HTML, React, Vue, Svelte, SwiftUI, Compose, Flutter, React Native |
+| **A design system that persists** | `design_system.py` writes `MASTER.md` (brief, tokens, rules, decisions log) that later sessions follow |
+| **An audit with file:line** | 33 pinned rules with impact and WCAG references across web, Android, iOS, Flutter, React Native |
+| **Contrast you can trust** | 40 pairs checked per profile (text 4.5:1, UI 3:1; sunlight 7:1 and 4.5:1), including focus ring and the on-colour of every status |
+
+## Commands
+```
+python skills/themeable-dashboard-ui/scripts/theme.py --list-formats
+python skills/themeable-dashboard-ui/scripts/theme.py --brand "#0b6e4f" --out theme/ --formats tailwind-v4,shadcn,flutter,powerbi   # or: all
+python skills/themeable-dashboard-ui/scripts/scaffold.py --stack react --brand "#0b6e4f" --out src/ui
+python skills/themeable-dashboard-ui/scripts/design_system.py --brand "#0b6e4f" --name "My product" --out design-system/
+python skills/themeable-dashboard-ui/scripts/audit.py src/ --json baseline.json     # then --compare baseline.json after.json
+```
+Add a stack without writing code: copy a file in `skills/themeable-dashboard-ui/formats/` and edit the template (syntax in `scripts/render.py`).
 
 ## Honest limits
-- Contrast is gated on WCAG 2.2 ratios; WCAG 3 / APCA are not normative yet. Passing ratios is necessary, not sufficient: run axe/Lighthouse and test with a keyboard and a screen reader.
-- `audit.py` is a text-pattern heuristic and cannot see rendered contrast or focus order.
-- Not researched: Microsoft Fluent, official Apple/Material pages, chart-selection and uncertainty guidance, text expansion. See `reference/` for evidence tags.
-- Token JSON uses plain hex values; the DTCG colour value shape is NOT VERIFIED (see `REFERENCES.md`).
+- Contrast is gated on WCAG 2.2 ratios; WCAG 3 / APCA are not normative yet. Passing ratios is necessary, not sufficient: run axe or Lighthouse and test with a keyboard and a screen reader.
+- **Only CSS and the HTML recipe are rendered and measured here. JSON formats are parsed. Swift, Kotlin, Dart, TypeScript (React, React Native, MUI), Vue and Svelte output and recipes are generated text that has not been compiled by the author**: build them in your project. Framework API names marked NOT VERIFIED must be checked once.
+- `audit.py` is a text-pattern heuristic and cannot see rendered contrast, focus order or screen-reader output.
+- Non-colour token values (scale, spacing, radius, targets) are declared starting values, not an official scale.
+- DTCG colour value shape, Power BI theme keys and several framework option names are NOT VERIFIED (see `REFERENCES.md`, format notes).
 - No numeric small-number-suppression threshold is sourced; it is a declared parameter.
+
+## Benchmarks and security
+[BENCHMARKS.md](BENCHMARKS.md): the sourced method, what is measured today, and what is still missing. [SECURITY.md](SECURITY.md): what the scripts do and do not do (no network, no shell, no writes outside the folder you pass).
 
 ## Develop
 ```
-python -m unittest discover tests
-node --test tests/parity.test.mjs     # Python and JS theme engines must agree
-python tools/build.py                 # builds the zip; --owner NAME fills links
+python -m unittest discover tests      # engine, formats, scaffolds, audit rules, doc-claim and security checks
+node --test tests/parity.test.mjs      # Python and JS engines must agree byte for byte on every format
+python tools/build.py --owner NAME     # builds the zip and docs/*.json bundles; fills links
 ```
-Licence: MIT.
-
-## Benchmarks
-
-See [BENCHMARKS.md](BENCHMARKS.md): the sourced method, what is measured today, and what is still missing.
+Feedback: open an issue with the "Feedback" template. Synthetic data only. Licence: MIT.
